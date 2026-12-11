@@ -49,12 +49,12 @@ schema:
                 minimum: 1
                 type: integer
               rolloverSizeMegabytes:
-                description: File size, in megabytes, at which the current log file is closed and a new one is started. Only supported on SR Linux.
+                description: File size, in megabytes, at which the current log file is closed and a new one is started. Only supported on SR Linux and EOS.
                 format: int64
                 minimum: 1
                 type: integer
               rotationLimit:
-                description: Number of rolled-over log files to keep before the oldest is discarded.
+                description: Number of rolled-over log files to keep before the oldest is discarded. Only supported on SR Linux and SR OS.
                 format: int64
                 minimum: 1
                 type: integer
@@ -88,6 +88,17 @@ schema:
                   - DefaultRouter
                   - ManagementRouter
                   - Router
+                type: string
+              sourceInterface:
+                description: Interface to use as the source of syslog traffic. If none is specified, the node's default behavior is used.
+                type: string
+              sourceInterfaceKind:
+                description: Kind of interface to use as the source of syslog traffic.
+                enum:
+                  - IRBInterface
+                  - RoutedInterface
+                  - DefaultInterface
+                  - SystemInterface
                 type: string
               tlsProfile:
                 description: Name of the TLS profile used when syslog is sent over TLS.

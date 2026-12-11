@@ -2,6 +2,25 @@
 
 SCRIPT_DIR="$(realpath "$(dirname "${BASH_SOURCE[0]}")")"
 
+# Preflight: this script needs the Go yq (mikefarah, v4+), not the Python
+# "yq" wrapper around jq that many distros ship as /usr/bin/yq.
+for cmd in kubectl yq uv; do
+  if ! command -v "$cmd" > /dev/null 2>&1; then
+    echo "Error: required command '$cmd' not found in PATH." >&2
+    exit 1
+  fi
+done
+
+yq_version="$(yq --version 2>&1)"
+if ! echo "$yq_version" | grep -q 'mikefarah/yq' || \
+   ! echo "$yq_version" | grep -Eq 'version v?([4-9]|[1-9][0-9]+)\.'; then
+  echo "Error: this script requires mikefarah/yq v4+ (https://github.com/mikefarah/yq)." >&2
+  echo "Found: $yq_version" >&2
+  echo "Install it, e.g.: sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 && sudo chmod +x /usr/local/bin/yq" >&2
+  echo "Make sure it comes before the Python yq in PATH (check with 'which -a yq')." >&2
+  exit 1
+fi
+
 # Output directory
 output_dir="${SCRIPT_DIR}/resources"
 

@@ -5,14 +5,14 @@ aaa.eda.nokia.com:
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: authenticationpolicies.aaa.eda.nokia.com
     group: aaa.eda.nokia.com
     kind: AuthenticationPolicy
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: nodegroupdeployments.aaa.eda.nokia.com
     group: aaa.eda.nokia.com
     kind: NodeGroupDeployment
@@ -22,7 +22,7 @@ aaa.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: nodegroups.aaa.eda.nokia.com
     group: aaa.eda.nokia.com
     kind: NodeGroup
@@ -32,14 +32,14 @@ aaa.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: servergroups.aaa.eda.nokia.com
     group: aaa.eda.nokia.com
     kind: ServerGroup
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: userdeployments.aaa.eda.nokia.com
     group: aaa.eda.nokia.com
     kind: UserDeployment
@@ -49,7 +49,7 @@ aaa.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 ai.core.eda.nokia.com:
   - name: mcpclients.ai.core.eda.nokia.com
     group: ai.core.eda.nokia.com
@@ -103,7 +103,7 @@ aifabrics.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 appstore.eda.nokia.com:
   - name: appinstallers.appstore.eda.nokia.com
     group: appstore.eda.nokia.com
@@ -150,7 +150,7 @@ bootstrap.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: managementrouters.bootstrap.eda.nokia.com
     group: bootstrap.eda.nokia.com
     kind: ManagementRouter
@@ -160,21 +160,21 @@ bootstrap.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: rotatecertificates.bootstrap.eda.nokia.com
     group: bootstrap.eda.nokia.com
     kind: RotateCertificate
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: satellites.bootstrap.eda.nokia.com
     group: bootstrap.eda.nokia.com
     kind: Satellite
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 certcheck.eda.nokia.com:
   - name: certificatechecks.certcheck.eda.nokia.com
     group: certcheck.eda.nokia.com
@@ -207,7 +207,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: clusterdiscoveries.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: ClusterDiscovery
@@ -217,7 +217,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: components.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: Component
@@ -229,7 +229,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: controlmodules.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: ControlModule
@@ -239,7 +239,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: cpuoverlays.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: CPUOverlay
@@ -249,7 +249,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: discoveries.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: Discovery
@@ -261,7 +261,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: fabricmodules.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: FabricModule
@@ -271,7 +271,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: fans.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: Fan
@@ -281,7 +281,14 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
+  - name: healthoverlays.components.eda.nokia.com
+    group: components.eda.nokia.com
+    kind: HealthOverlay
+    versions:
+      - name: v2
+        deprecated: false
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: interfacemodules.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: InterfaceModule
@@ -291,7 +298,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: memoryoverlays.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: MemoryOverlay
@@ -301,7 +308,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: monitors.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: Monitor
@@ -311,7 +318,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: powersupplies.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: PowerSupply
@@ -321,14 +328,21 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: reboots.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: Reboot
     versions:
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
+  - name: replacenodes.components.eda.nokia.com
+    group: components.eda.nokia.com
+    kind: ReplaceNode
+    versions:
+      - name: v2
+        deprecated: false
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: volumeoverlays.components.eda.nokia.com
     group: components.eda.nokia.com
     kind: VolumeOverlay
@@ -338,7 +352,7 @@ components.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 config.eda.nokia.com:
   - name: configlets.config.eda.nokia.com
     group: config.eda.nokia.com
@@ -349,7 +363,7 @@ config.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 connect.eda.nokia.com:
   - name: connectaudits.connect.eda.nokia.com
     group: connect.eda.nokia.com
@@ -661,6 +675,20 @@ core.eda.nokia.com:
       - name: v1
         deprecated: false
         appVersion:
+  - name: templatedefinitions.core.eda.nokia.com
+    group: core.eda.nokia.com
+    kind: TemplateDefinition
+    versions:
+      - name: v1
+        deprecated: false
+        appVersion:
+  - name: templatedefinitionvalidations.core.eda.nokia.com
+    group: core.eda.nokia.com
+    kind: TemplateDefinitionValidation
+    versions:
+      - name: v1
+        deprecated: false
+        appVersion:
   - name: topobreakouts.core.eda.nokia.com
     group: core.eda.nokia.com
     kind: TopoBreakout
@@ -752,7 +780,7 @@ coreext.eda.nokia.com:
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 environment.eda.nokia.com:
   - name: cliplugins.environment.eda.nokia.com
     group: environment.eda.nokia.com
@@ -763,7 +791,7 @@ environment.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: setupenvs.environment.eda.nokia.com
     group: environment.eda.nokia.com
     kind: SetupEnv
@@ -773,7 +801,7 @@ environment.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 fabrics.eda.nokia.com:
   - name: fabrics.fabrics.eda.nokia.com
     group: fabrics.eda.nokia.com
@@ -784,14 +812,14 @@ fabrics.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: fabrictopologies.fabrics.eda.nokia.com
     group: fabrics.eda.nokia.com
     kind: FabricTopology
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: islpings.fabrics.eda.nokia.com
     group: fabrics.eda.nokia.com
     kind: IslPing
@@ -801,7 +829,7 @@ fabrics.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: isls.fabrics.eda.nokia.com
     group: fabrics.eda.nokia.com
     kind: ISL
@@ -811,7 +839,7 @@ fabrics.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 filters.eda.nokia.com:
   - name: controlplanefilters.filters.eda.nokia.com
     group: filters.eda.nokia.com
@@ -822,7 +850,7 @@ filters.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: filterdeployments.filters.eda.nokia.com
     group: filters.eda.nokia.com
     kind: FilterDeployment
@@ -832,7 +860,7 @@ filters.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: filters.filters.eda.nokia.com
     group: filters.eda.nokia.com
     kind: Filter
@@ -842,7 +870,7 @@ filters.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: mirrorfilterdeployments.filters.eda.nokia.com
     group: filters.eda.nokia.com
     kind: MirrorFilterDeployment
@@ -852,7 +880,7 @@ filters.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: mirrorfilters.filters.eda.nokia.com
     group: filters.eda.nokia.com
     kind: MirrorFilter
@@ -862,21 +890,21 @@ filters.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: prefixsetdeployments.filters.eda.nokia.com
     group: filters.eda.nokia.com
     kind: PrefixSetDeployment
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: prefixsets.filters.eda.nokia.com
     group: filters.eda.nokia.com
     kind: PrefixSet
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 flowsampling.eda.nokia.com:
   - name: sflows.flowsampling.eda.nokia.com
     group: flowsampling.eda.nokia.com
@@ -1035,7 +1063,7 @@ interfaces.eda.nokia.com:
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: breakouts.interfaces.eda.nokia.com
     group: interfaces.eda.nokia.com
     kind: Breakout
@@ -1045,7 +1073,7 @@ interfaces.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: checkinterfacess.interfaces.eda.nokia.com
     group: interfaces.eda.nokia.com
     kind: CheckInterfaces
@@ -1055,7 +1083,7 @@ interfaces.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: interfaces.interfaces.eda.nokia.com
     group: interfaces.eda.nokia.com
     kind: Interface
@@ -1065,7 +1093,7 @@ interfaces.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 kafka.eda.nokia.com:
   - name: clusterproducers.kafka.eda.nokia.com
     group: kafka.eda.nokia.com
@@ -1109,21 +1137,21 @@ logging.eda.nokia.com:
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: logs.logging.eda.nokia.com
     group: logging.eda.nokia.com
     kind: Log
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: sources.logging.eda.nokia.com
     group: logging.eda.nokia.com
     kind: Source
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 management.eda.nokia.com:
   - name: ftpservers.management.eda.nokia.com
     group: management.eda.nokia.com
@@ -1134,7 +1162,7 @@ management.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: grpcservers.management.eda.nokia.com
     group: management.eda.nokia.com
     kind: GRPCServer
@@ -1144,7 +1172,7 @@ management.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: httpservers.management.eda.nokia.com
     group: management.eda.nokia.com
     kind: HTTPServer
@@ -1154,14 +1182,14 @@ management.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: snmpservers.management.eda.nokia.com
     group: management.eda.nokia.com
     kind: SNMPServer
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: sshservers.management.eda.nokia.com
     group: management.eda.nokia.com
     kind: SSHServer
@@ -1171,7 +1199,7 @@ management.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 microsegmentation.eda.nokia.com:
   - name: associationpolicies.microsegmentation.eda.nokia.com
     group: microsegmentation.eda.nokia.com
@@ -1179,28 +1207,28 @@ microsegmentation.eda.nokia.com:
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: grouptagpoolsetups.microsegmentation.eda.nokia.com
     group: microsegmentation.eda.nokia.com
     kind: GroupTagPoolSetup
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: grouptags.microsegmentation.eda.nokia.com
     group: microsegmentation.eda.nokia.com
     kind: GroupTag
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: microsegmentationpolicies.microsegmentation.eda.nokia.com
     group: microsegmentation.eda.nokia.com
     kind: MicroSegmentationPolicy
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 mpls.eda.nokia.com:
   - name: defaultldpinterfaces.mpls.eda.nokia.com
     group: mpls.eda.nokia.com
@@ -1208,35 +1236,35 @@ mpls.eda.nokia.com:
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultldprouterdeployments.mpls.eda.nokia.com
     group: mpls.eda.nokia.com
     kind: DefaultLDPRouterDeployment
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultldprouters.mpls.eda.nokia.com
     group: mpls.eda.nokia.com
     kind: DefaultLDPRouter
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: labelblockdeployments.mpls.eda.nokia.com
     group: mpls.eda.nokia.com
     kind: LabelBlockDeployment
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: labelblocks.mpls.eda.nokia.com
     group: mpls.eda.nokia.com
     kind: LabelBlock
     versions:
       - name: v1alpha1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 nats.eda.nokia.com:
   - name: clusterexports.nats.eda.nokia.com
     group: nats.eda.nokia.com
@@ -1383,7 +1411,7 @@ oam.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: pings.oam.eda.nokia.com
     group: oam.eda.nokia.com
     kind: Ping
@@ -1393,7 +1421,7 @@ oam.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: techsupports.oam.eda.nokia.com
     group: oam.eda.nokia.com
     kind: TechSupport
@@ -1403,7 +1431,7 @@ oam.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: thresholds.oam.eda.nokia.com
     group: oam.eda.nokia.com
     kind: Threshold
@@ -1413,14 +1441,14 @@ oam.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: traceroutes.oam.eda.nokia.com
     group: oam.eda.nokia.com
     kind: TraceRoute
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 os.eda.nokia.com:
   - name: deployimagepipelines.os.eda.nokia.com
     group: os.eda.nokia.com
@@ -1428,7 +1456,7 @@ os.eda.nokia.com:
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: deployimages.os.eda.nokia.com
     group: os.eda.nokia.com
     kind: DeployImage
@@ -1438,21 +1466,21 @@ os.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: loadimages.os.eda.nokia.com
     group: os.eda.nokia.com
     kind: LoadImage
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: ztps.os.eda.nokia.com
     group: os.eda.nokia.com
     kind: ZTP
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 otlp.eda.nokia.com:
   - name: clustermetricexports.otlp.eda.nokia.com
     group: otlp.eda.nokia.com
@@ -1526,14 +1554,14 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: analyzealarms.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: AnalyzeAlarm
     versions:
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: bgpgroupdeployments.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: BGPGroupDeployment
@@ -1546,7 +1574,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: bgpgroups.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: BGPGroup
@@ -1559,7 +1587,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: bgppeers.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: BGPPeer
@@ -1572,7 +1600,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: checkdefaultbgppeerss.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: CheckDefaultBgpPeers
@@ -1584,7 +1612,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultaggregateroutes.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultAggregateRoute
@@ -1597,7 +1625,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultbgpgroupdeployments.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultBGPGroupDeployment
@@ -1610,7 +1638,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultbgpgroups.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultBGPGroup
@@ -1623,7 +1651,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultbgppeers.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultBGPPeer
@@ -1636,28 +1664,28 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultisisinstancedeployments.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultISISInstanceDeployment
     versions:
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultisisinstances.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultISISInstance
     versions:
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultisisinterfaces.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultISISInterface
     versions:
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultospfareadeployments.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultOSPFAreaDeployment
@@ -1667,7 +1695,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultospfareas.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultOSPFArea
@@ -1677,7 +1705,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultospfinstancedeployments.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultOSPFInstanceDeployment
@@ -1687,7 +1715,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultospfinstances.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultOSPFInstance
@@ -1697,7 +1725,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultospfinterfaces.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultOSPFInterface
@@ -1707,7 +1735,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultroutereflectorclients.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultRouteReflectorClient
@@ -1720,7 +1748,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultroutereflectors.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultRouteReflector
@@ -1733,7 +1761,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultstaticroutes.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: DefaultStaticRoute
@@ -1746,28 +1774,28 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: isisinstancedeployments.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: ISISInstanceDeployment
     versions:
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: isisinstances.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: ISISInstance
     versions:
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: isisinterfaces.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: ISISInterface
     versions:
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: ospfareadeployments.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: OSPFAreaDeployment
@@ -1777,7 +1805,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: ospfareas.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: OSPFArea
@@ -1787,7 +1815,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: ospfinstancedeployments.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: OSPFInstanceDeployment
@@ -1797,7 +1825,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: ospfinstances.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: OSPFInstance
@@ -1807,7 +1835,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: ospfinterfaces.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: OSPFInterface
@@ -1817,7 +1845,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: routereflectorclients.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: RouteReflectorClient
@@ -1830,7 +1858,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: routereflectors.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: RouteReflector
@@ -1843,7 +1871,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: staticroutes.protocols.eda.nokia.com
     group: protocols.eda.nokia.com
     kind: StaticRoute
@@ -1856,7 +1884,7 @@ protocols.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 qos.eda.nokia.com:
   - name: egresspolicys.qos.eda.nokia.com
     group: qos.eda.nokia.com
@@ -1870,7 +1898,7 @@ qos.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: forwardingclasss.qos.eda.nokia.com
     group: qos.eda.nokia.com
     kind: ForwardingClass
@@ -1883,7 +1911,7 @@ qos.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: ingresspolicys.qos.eda.nokia.com
     group: qos.eda.nokia.com
     kind: IngressPolicy
@@ -1896,7 +1924,7 @@ qos.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: policyattachments.qos.eda.nokia.com
     group: qos.eda.nokia.com
     kind: PolicyAttachment
@@ -1909,7 +1937,7 @@ qos.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: policydeployments.qos.eda.nokia.com
     group: qos.eda.nokia.com
     kind: PolicyDeployment
@@ -1922,7 +1950,7 @@ qos.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: queues.qos.eda.nokia.com
     group: qos.eda.nokia.com
     kind: Queue
@@ -1935,7 +1963,7 @@ qos.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 remotewrite.eda.nokia.com:
   - name: clusterdestinations.remotewrite.eda.nokia.com
     group: remotewrite.eda.nokia.com
@@ -1987,7 +2015,7 @@ routing.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultinterfaces.routing.eda.nokia.com
     group: routing.eda.nokia.com
     kind: DefaultInterface
@@ -1997,14 +2025,14 @@ routing.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultloopbackinterfaces.routing.eda.nokia.com
     group: routing.eda.nokia.com
     kind: DefaultLoopbackInterface
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultrouters.routing.eda.nokia.com
     group: routing.eda.nokia.com
     kind: DefaultRouter
@@ -2014,7 +2042,7 @@ routing.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: drains.routing.eda.nokia.com
     group: routing.eda.nokia.com
     kind: Drain
@@ -2024,7 +2052,7 @@ routing.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: routelookups.routing.eda.nokia.com
     group: routing.eda.nokia.com
     kind: RouteLookup
@@ -2034,7 +2062,7 @@ routing.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: routetraces.routing.eda.nokia.com
     group: routing.eda.nokia.com
     kind: RouteTrace
@@ -2044,7 +2072,7 @@ routing.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: systeminterfaces.routing.eda.nokia.com
     group: routing.eda.nokia.com
     kind: SystemInterface
@@ -2054,7 +2082,7 @@ routing.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: systempings.routing.eda.nokia.com
     group: routing.eda.nokia.com
     kind: SystemPing
@@ -2063,7 +2091,7 @@ routing.eda.nokia.com:
         deprecated: true
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 routingpolicies.eda.nokia.com:
   - name: aspathsetdeployments.routingpolicies.eda.nokia.com
     group: routingpolicies.eda.nokia.com
@@ -2074,7 +2102,7 @@ routingpolicies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: aspathsets.routingpolicies.eda.nokia.com
     group: routingpolicies.eda.nokia.com
     kind: ASPathSet
@@ -2084,7 +2112,7 @@ routingpolicies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: communitysetdeployments.routingpolicies.eda.nokia.com
     group: routingpolicies.eda.nokia.com
     kind: CommunitySetDeployment
@@ -2094,7 +2122,7 @@ routingpolicies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: communitysets.routingpolicies.eda.nokia.com
     group: routingpolicies.eda.nokia.com
     kind: CommunitySet
@@ -2104,7 +2132,7 @@ routingpolicies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: policydeployments.routingpolicies.eda.nokia.com
     group: routingpolicies.eda.nokia.com
     kind: PolicyDeployment
@@ -2114,7 +2142,7 @@ routingpolicies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: policys.routingpolicies.eda.nokia.com
     group: routingpolicies.eda.nokia.com
     kind: Policy
@@ -2124,7 +2152,7 @@ routingpolicies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: prefixsetdeployments.routingpolicies.eda.nokia.com
     group: routingpolicies.eda.nokia.com
     kind: PrefixSetDeployment
@@ -2134,7 +2162,7 @@ routingpolicies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: prefixsets.routingpolicies.eda.nokia.com
     group: routingpolicies.eda.nokia.com
     kind: PrefixSet
@@ -2144,7 +2172,7 @@ routingpolicies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: tagsetdeployments.routingpolicies.eda.nokia.com
     group: routingpolicies.eda.nokia.com
     kind: TagSetDeployment
@@ -2154,7 +2182,7 @@ routingpolicies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: tagsets.routingpolicies.eda.nokia.com
     group: routingpolicies.eda.nokia.com
     kind: TagSet
@@ -2164,7 +2192,7 @@ routingpolicies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 security.eda.nokia.com:
   - name: keychaindeployments.security.eda.nokia.com
     group: security.eda.nokia.com
@@ -2175,7 +2203,7 @@ security.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: keychains.security.eda.nokia.com
     group: security.eda.nokia.com
     kind: Keychain
@@ -2185,7 +2213,7 @@ security.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 services.eda.nokia.com:
   - name: bridgedomaindeployments.services.eda.nokia.com
     group: services.eda.nokia.com
@@ -2199,14 +2227,14 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: bridgedomaininterconnects.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: BridgeDomainInterconnect
     versions:
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: bridgedomains.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: BridgeDomain
@@ -2219,7 +2247,7 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: bridgeinterfaces.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: BridgeInterface
@@ -2232,7 +2260,7 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: dhcprelays.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: DHCPRelay
@@ -2245,7 +2273,7 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: edgepings.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: EdgePing
@@ -2257,7 +2285,7 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: irbinterfaces.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: IRBInterface
@@ -2270,7 +2298,7 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: networksclientproviderinstances.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: NetworksClientProviderInstance
@@ -2290,7 +2318,7 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: routerdeployments.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: RouterDeployment
@@ -2303,14 +2331,14 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: routerinterconnects.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: RouterInterconnect
     versions:
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: routers.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: Router
@@ -2323,7 +2351,7 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: stateconfigs.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: StateConfig
@@ -2336,7 +2364,7 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: virtualnetworks.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: VirtualNetwork
@@ -2349,7 +2377,7 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: vlans.services.eda.nokia.com
     group: services.eda.nokia.com
     kind: VLAN
@@ -2362,7 +2390,7 @@ services.eda.nokia.com:
         appVersion: v5.0.0
       - name: v2
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 siteinfo.eda.nokia.com:
   - name: banners.siteinfo.eda.nokia.com
     group: siteinfo.eda.nokia.com
@@ -2373,7 +2401,7 @@ siteinfo.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: defaultmtus.siteinfo.eda.nokia.com
     group: siteinfo.eda.nokia.com
     kind: DefaultMTU
@@ -2383,14 +2411,14 @@ siteinfo.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: dnsclients.siteinfo.eda.nokia.com
     group: siteinfo.eda.nokia.com
     kind: DNSClient
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: systemloadbalancers.siteinfo.eda.nokia.com
     group: siteinfo.eda.nokia.com
     kind: SystemLoadBalancer
@@ -2400,7 +2428,7 @@ siteinfo.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 snmp.eda.nokia.com:
   - name: clusterdestinations.snmp.eda.nokia.com
     group: snmp.eda.nokia.com
@@ -2484,7 +2512,7 @@ support.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 timing.eda.nokia.com:
   - name: ntpclients.timing.eda.nokia.com
     group: timing.eda.nokia.com
@@ -2495,14 +2523,14 @@ timing.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: timezones.timing.eda.nokia.com
     group: timing.eda.nokia.com
     kind: TimeZone
     versions:
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 topologies.eda.nokia.com:
   - name: alarmoverlays.topologies.eda.nokia.com
     group: topologies.eda.nokia.com
@@ -2512,7 +2540,7 @@ topologies.eda.nokia.com:
         deprecated: true
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: deviationoverlays.topologies.eda.nokia.com
     group: topologies.eda.nokia.com
     kind: DeviationOverlay
@@ -2522,7 +2550,7 @@ topologies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: lldpoverlays.topologies.eda.nokia.com
     group: topologies.eda.nokia.com
     kind: LldpOverlay
@@ -2532,7 +2560,7 @@ topologies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: networktopologies.topologies.eda.nokia.com
     group: topologies.eda.nokia.com
     kind: NetworkTopology
@@ -2542,7 +2570,7 @@ topologies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: topolinkmonitors.topologies.eda.nokia.com
     group: topologies.eda.nokia.com
     kind: TopoLinkMonitor
@@ -2552,7 +2580,7 @@ topologies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: topologies.topologies.eda.nokia.com
     group: topologies.eda.nokia.com
     kind: Topology
@@ -2562,7 +2590,7 @@ topologies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: topologygroupings.topologies.eda.nokia.com
     group: topologies.eda.nokia.com
     kind: TopologyGrouping
@@ -2572,7 +2600,7 @@ topologies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
   - name: trafficrateoverlays.topologies.eda.nokia.com
     group: topologies.eda.nokia.com
     kind: TrafficRateOverlay
@@ -2582,7 +2610,7 @@ topologies.eda.nokia.com:
         appVersion: v5.0.0
       - name: v1
         deprecated: false
-        appVersion: v7.0.0+2608202030-ge91888ac
+        appVersion: v8.0.0+2611272049-g31f8f701
 tpi.eda.nokia.com:
   - name: tpiexports.tpi.eda.nokia.com
     group: tpi.eda.nokia.com

@@ -23,6 +23,9 @@ schema:
       spec:
         description: A group tag is a name for a network segment with an identical security posture. It allows grouping together endpoints that require the same Micro Segmentation Policy.
         properties:
+          communitySet:
+            description: CommunitySet controls whether a CommunitySet is emitted for each GroupTag scope. Emitted CommunitySets inherit the GroupTag labels and can be referenced by routing policies.
+            type: boolean
           description:
             type: string
           scope:
@@ -42,7 +45,7 @@ schema:
             type: string
           scopes:
             items:
-              description: 'ScopeTagStatus holds the status for one scope (e.g. vnet1): scopeName, tag, nodes'
+              description: 'ScopeTagStatus holds the status for one scope (e.g. vnet1): scopeName, scopeKind, tag, nodes'
               properties:
                 nodes:
                   items:
@@ -144,12 +147,20 @@ schema:
                       - nodeName
                     type: object
                   type: array
+                scopeKind:
+                  description: 'ScopeKind identifies the kind of service scope: a VirtualNetwork, or a standalone BridgeDomain or Router.'
+                  enum:
+                    - VirtualNetwork
+                    - BridgeDomain
+                    - Router
+                  type: string
                 scopeName:
                   type: string
                 tag:
                   format: int64
                   type: integer
               required:
+                - scopeKind
                 - scopeName
                 - tag
               type: object

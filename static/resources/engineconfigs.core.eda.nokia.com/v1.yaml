@@ -65,7 +65,7 @@ schema:
                     default: 95
                     description: |-
                       Set the threshold for which a critical alarm will be generated for allocation pool instance utilization, as a percentage.
-                      Using a value of 0 will disable the generation of major threshold alarms.
+                      A value of 0 uses the default of 95.
                     maximum: 100
                     minimum: 0
                     type: integer
@@ -73,7 +73,7 @@ schema:
                     default: 90
                     description: |-
                       Set the threshold for which a major alarm will be generated for allocation pool instance utilization, as a percentage.
-                      Using a value of 0 will disable the generation of major threshold alarms.
+                      A value of 0 uses the default of 90.
                     maximum: 100
                     minimum: 0
                     type: integer
@@ -81,7 +81,7 @@ schema:
                     default: 80
                     description: |-
                       Set the threshold for which a minor alarm will be generated for allocation pool instance utilization, as a percentage.
-                      Using a value of 0 will disable the generation of minor threshold alarms.
+                      A value of 0 uses the default of 80.
                     maximum: 100
                     minimum: 0
                     type: integer
@@ -106,6 +106,12 @@ schema:
                 type: string
               image-credential:
                 description: The credential to use when interacting with the image
+                type: string
+              loadBalancerClass:
+                description: |-
+                  The load balancer implementation that handles the service when its type is
+                  LoadBalancer. Set to a class no load balancer implements to stop one being
+                  provisioned. Immutable once the service has been created.
                 type: string
               replicas:
                 description: The number of replicas to launch
@@ -294,7 +300,7 @@ schema:
                 type: boolean
               runSharedIPController:
                 description: |-
-                  Indicates if branch instance needs to run shared ip controller.
+                  Indicates if branch instance needs to run shared IP controller.
                   Virtual Clusters rely on host provider
                 type: boolean
             type: object
@@ -311,6 +317,7 @@ schema:
                     type: string
                 type: object
               sharedAddress:
+                default: true
                 description: |-
                   If enabled use same address for branch as cluster,
                   otherwise all branches will use a different address
@@ -397,7 +404,12 @@ schema:
                     type: string
                   relaxDomainNameEnforcement:
                     default: false
-                    description: Relax enforcement of client origins from configured cluster.external.domainName
+                    description: |-
+                      Relax enforcement of client origins from configured cluster.external.domainName
+                      Limitations:
+                       * Relaxed enforcement introduces security risks. False is recommended for production deployments.
+                       * HTTP proxies using oauthProxy type authentication may not work with relaxed enforcement.
+                       * Changing this value requires an EDA cluster restart
                     type: boolean
                 type: object
               internal:
@@ -444,6 +456,36 @@ schema:
             type: object
           clusterManager:
             description: Settings related to ClusterManager.
+            properties:
+              image:
+                description: The full URI to the image
+                type: string
+              image-credential:
+                description: The credential to use when interacting with the image
+                type: string
+              resources:
+                description: Resource limits and requests for deployments
+                properties:
+                  limits:
+                    properties:
+                      cpu:
+                        type: string
+                      memory:
+                        type: string
+                    type: object
+                  requests:
+                    properties:
+                      cpu:
+                        type: string
+                      memory:
+                        type: string
+                    type: object
+                type: object
+            type: object
+          cumulusProvider:
+            description: |-
+              Settings related to the Cumulus commit provider, the pod that fronts
+              nodes running Cumulus Linux.
             properties:
               image:
                 description: The full URI to the image
@@ -563,6 +605,48 @@ schema:
                         type: string
                     type: object
                 type: object
+            type: object
+          edash:
+            description: Settings related to Edash
+            properties:
+              image:
+                description: The full URI to the image
+                type: string
+              image-credential:
+                description: The credential to use when interacting with the image
+                type: string
+              inactivityTimeout:
+                default: 96h
+                description: |-
+                  InactivityTimeout is how long an edash Deployment stays up with no subscribers.
+                  A subscriber row cancels termination. "0s" disables it.
+                type: string
+              replicas:
+                description: The number of replicas to launch
+                format: int32
+                type: integer
+              resources:
+                description: Resource limits and requests for deployments
+                properties:
+                  limits:
+                    properties:
+                      cpu:
+                        type: string
+                      memory:
+                        type: string
+                    type: object
+                  requests:
+                    properties:
+                      cpu:
+                        type: string
+                      memory:
+                        type: string
+                    type: object
+                type: object
+              sizeLimit:
+                default: 10Gi
+                description: SizeLimit is the maximum size of /eda in the edash Deployment.
+                type: string
             type: object
           flowEngine:
             description: Settings related to WorkflowEngine.
@@ -741,7 +825,7 @@ schema:
               exports:
                 description: |-
                   List of GVKs to export to kubernetes.  By default, any CR created by a script will not be exported to kubernetes
-                  unless listed in the exports list.
+                  unless listed in the exports list. When mode is None, an entry in this list also unblocks import for that GVK.
                 items:
                   properties:
                     gvk:
@@ -771,7 +855,12 @@ schema:
                   type: object
                 type: array
               imports:
-                description: List of GVKs to import from kubernetes.  By default, any CR used by a script will already have its spec imported.
+                description: |-
+                  List of GVKs to import from Kubernetes. Imports apply only to GVKs that CE synchronizes with Kubernetes:
+                  with mode All, non-derived resources are imported (and any CR used by a script already has its spec imported);
+                  with mode None, a GVK is imported only when it is also listed in exports.
+                  Derived resources (created by scripts) are in Kubernetes only when their GVK is listed in exports, and only
+                  their status is imported (policy all), never their spec.
                 items:
                   properties:
                     gvk:
@@ -802,12 +891,14 @@ schema:
                   type: object
                 type: array
               mode:
+                default: None
                 description: |-
                   Sets the default mode for interacting with resources in Kubernetes.
                   This controls the set of resources that CE will publish to Kubernetes, and the set of resources that CE will treat as inputs.
                   This setting can be overridden on a per-resource basis using the imports and exports lists, or by an application within their Manifest.
                 enum:
                   - None
+                  - All
                 type: string
             type: object
           llm:
@@ -1052,6 +1143,30 @@ schema:
                 description: The maximum number of lines to capture from STDOUT
                 type: integer
             type: object
+          remoteUrlRewrites:
+            description: |-
+              Host rewrite rules applied to remote URLs fetched by EDA components (e.g. Artifact
+              remoteFileUrl), typically to redirect downloads to a local mirror. Rules are applied in order
+              and the first matching rule wins.
+            items:
+              description: |-
+                RemoteUrlRewrite remaps the host of remote URLs whose host matches From to To. Both are
+                host[:port]; a From without a port matches any port. A To without a port keeps the URL's port,
+                unless From names one, in which case the port is dropped.
+              properties:
+                from:
+                  description: Host (optionally host:port) to match.
+                  minLength: 1
+                  type: string
+                to:
+                  description: Host (optionally host:port) to substitute.
+                  minLength: 1
+                  type: string
+              required:
+                - from
+                - to
+              type: object
+            type: array
           scripts-git-repo:
             description: Settings related to the apps git repository.
             properties:
@@ -1218,6 +1333,17 @@ schema:
                         type: string
                     type: object
                 type: object
+            type: object
+          ui:
+            description: Settings related to the UI
+            properties:
+              idleTimeoutMinutes:
+                default: 15
+                description: |-
+                  Idle logout time for the UI, in minutes.
+                  Unset defaults to 15. Set to 0 to disable automatic logout.
+                minimum: 0
+                type: integer
             type: object
           user-settings-git-repo:
             description: Settings related to the user settings git repository.
@@ -1486,6 +1612,36 @@ schema:
         properties:
           activityState:
             description: Indicates the activity state of this cluster - either active, standby or unknown.
+            type: string
+          appliedKubernetesExports:
+            description: |-
+              GVKs from spec.kubernetes.exports whose existing resources CE has published to Kubernetes on this cluster.
+              A GVK listed in exports but not here is caught up at startup: its resources are published to Kubernetes, and
+              their absence in Kubernetes is not treated as a deletion.
+            items:
+              description: if I use EngineIntentGroupVersionKind it is always empty (even though kubectl has values)
+              properties:
+                group:
+                  description: The group of the resource to import/export
+                  type: string
+                kind:
+                  description: The kind of the resource to import/export
+                  type: string
+                version:
+                  description: The version of the resource to import/export
+                  type: string
+              required:
+                - kind
+                - version
+              type: object
+            type: array
+          appliedKubernetesMode:
+            description: |-
+              spec.kubernetes.mode last successfully applied by CE after startup (including startup audit).
+              Used to detect None to All migration and bootstrap Kubernetes from CE/git.
+            enum:
+              - None
+              - All
             type: string
           cluster:
             description: status related to how the cluster is exposed to external entities.

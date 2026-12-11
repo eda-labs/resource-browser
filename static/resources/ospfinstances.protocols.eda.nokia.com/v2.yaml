@@ -31,7 +31,7 @@ schema:
         description: OSPFInstanceSpec defines the desired state of OSPFInstance
         properties:
           addressFamily:
-            description: Selects an address family for OSPFv3. It is mandatory to specify at least one address family when OSPFv3 is selected.
+            description: Selects an address family for OSPFv3. It is mandatory to specify an address family when OSPFv3 is selected.
             enum:
               - IPv4Unicast
               - IPv6Unicast

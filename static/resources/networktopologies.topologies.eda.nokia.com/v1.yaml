@@ -83,6 +83,12 @@ schema:
                             maximum: 8
                             minimum: 1
                             type: integer
+                          lanes:
+                            description: The number of lanes per parent port
+                            format: int64
+                            maximum: 8
+                            minimum: 1
+                            type: integer
                           speed:
                             description: Speed of each breakout channel
                             enum:
@@ -104,6 +110,12 @@ schema:
                         properties:
                           channels:
                             description: The number of breakout channels to create
+                            format: int64
+                            maximum: 8
+                            minimum: 1
+                            type: integer
+                          lanes:
+                            description: The number of lanes per parent port
                             format: int64
                             maximum: 8
                             minimum: 1
@@ -374,7 +386,7 @@ schema:
                         description: ID of the satellite node.
                         type: string
                       macAddress:
-                        description: ' MAC Address of the satellite node.'
+                        description: MAC Address of the satellite node.
                         type: string
                       platform:
                         description: Platform of the satellite node.
@@ -495,12 +507,16 @@ schema:
                            still occurs.  If no IP address is present, we also run in emulate mode.
                         "monitor"
                            indicates that state will be collectd but config will not be pushed to a endpoint. NPP validation still occurs.
+                        "force"
+                           behaves as "normal", except that changes are accepted and committed even when the endpoint is unreachable.
+                           The change is pushed once the endpoint returns, and the transaction reports a warning rather than failing.
                       enum:
                         - normal
                         - maintenance
                         - "null"
                         - emulate
                         - monitor
+                        - force
                       type: string
                   type: object
                 onboarded:
@@ -574,7 +590,7 @@ schema:
                         description: ID of the satellite node.
                         type: string
                       macAddress:
-                        description: ' MAC Address of the satellite node.'
+                        description: MAC Address of the satellite node.
                         type: string
                       platform:
                         description: Platform of the satellite node.

@@ -31,6 +31,7 @@ schema:
             description: KubeconfigSecret is the name of the secret containing the kubeconfig for connecting to this cluster
             type: string
           noVirtualCluster:
+            default: false
             description: |-
               NoVirtualCluster will run branch directly on remote kubernetes with no virtual api server.
               Only applicable when KubeconfigSecret is set and only one

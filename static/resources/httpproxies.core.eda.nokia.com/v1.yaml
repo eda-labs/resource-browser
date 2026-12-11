@@ -32,10 +32,45 @@ schema:
               Determines where authentication happens.
               If "atDestination", then no authentication happens in API server and any auth tokens are forwarded as is.
               If "inApiServer", then authentication happens within the API server and auth tokens are stripped prior to forwarding.
+              If "oauthProxy", then the API server authenticates via forward-auth (nginx auth_request style)
+              and injects X-Auth-Request-* identity headers on the upstream request.
             enum:
               - atDestination
               - inApiServer
+              - oauthProxy
             type: string
+          oauthProxy:
+            description: OauthProxy configures forward-auth behavior when authType is "oauthProxy".
+            properties:
+              enforceURLRules:
+                description: |-
+                  EnforceURLRules, when true, requires that the user be assigned to a group
+                  with a ClusterRole containing a URL-rule which gives access to the path of
+                  the accessed proxied URL. Namespaced Roles are not considered. When false,
+                  only authentication (logged-in session) is required.
+
+                  Limitation: oauthProxy can only require that the user hold a ClusterRole
+                  whose urlRules allow the path. A ClusterRole whose urlRules deny the path
+                  is not applied. A user who holds both an allowing ClusterRole and a
+                  denying ClusterRole for that path is still allowed. This is not the
+                  combined deny-wins check used by authType inApiServer.
+                type: boolean
+              passAuthRequestHeaders:
+                description: |-
+                  PassAuthRequestHeaders lists response headers from the forward-auth /oauth2/auth
+                  check to copy onto the upstream request. When empty, defaults to
+                  X-Auth-Request-User, X-Auth-Request-Email, X-Auth-Request-Groups,
+                  and X-Auth-Request-Preferred-Username.
+                items:
+                  type: string
+                type: array
+              return401:
+                description: |-
+                  Return401, when true, returns HTTP 401 instead of redirecting the browser to
+                  the sign-in flow. Useful for API clients. An authenticated denial (HTTP 403)
+                  is always a hard deny and does not redirect, whether or not Return401 is set.
+                type: boolean
+            type: object
           rootUrl:
             description: The proxy destination, including the protocol.
             type: string

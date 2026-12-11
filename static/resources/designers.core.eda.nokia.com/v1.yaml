@@ -53,7 +53,7 @@ schema:
                           type: string
                         type: array
                       labels:
-                        description: List of labels to associate with the interfaces within this interface Gropu
+                        description: List of labels to associate with the interfaces within this interfaceGroup
                         items:
                           type: string
                         type: array

@@ -25,6 +25,11 @@ schema:
           keys:
             description: Defines keys used to uniquely identify entries in the Client Table.
             x-kubernetes-preserve-unknown-fields: true
+          version:
+            description: |-
+              The version of the Client Table for downstream consumers.
+              The version should conform to the version of the app owning the table.
+            type: string
         type: object
       status:
         description: ClientTableStatus defines the status of ClientTable

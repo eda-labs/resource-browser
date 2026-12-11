@@ -44,7 +44,7 @@ schema:
                 description: Relative path to a LICENSE file
                 type: string
               ociSpecVersion:
-                description: OCI Spec version of the built app image, populated by the edabuilder cli
+                description: OCI Spec version of the built app image, populated by the edabuilder CLI
                 type: string
               readme:
                 description: Relative path to the README for the application described by this Manifest
@@ -196,6 +196,9 @@ schema:
                         category:
                           description: Category in which to present this resource, these groups exist in the UI navigation menu
                           type: string
+                        categoryKey:
+                          description: I18n key for the category. Do not set manually; it will be set during packaging.
+                          type: string
                         dashlets:
                           description: |-
                             Relative path to the resource dashlets layout file in the local application repository.
@@ -206,6 +209,9 @@ schema:
                           type: string
                         name:
                           description: Name to use within the category to present this resource
+                          type: string
+                        nameKey:
+                          description: I18n key for the name. Do not set manually; it will be set during packaging.
                           type: string
                         panel:
                           description: |-
@@ -297,6 +303,9 @@ schema:
                         category:
                           description: Category in which to present this resource, these groups exist in the UI navigation menu
                           type: string
+                        categoryKey:
+                          description: I18n key for the category. Do not set manually; it will be set during packaging.
+                          type: string
                         dashlets:
                           description: |-
                             Relative path to the resource dashlets layout file in the local application repository.
@@ -307,6 +316,9 @@ schema:
                           type: string
                         name:
                           description: Name to use within the category to present this resource
+                          type: string
+                        nameKey:
+                          description: I18n key for the name. Do not set manually; it will be set during packaging.
                           type: string
                         panel:
                           description: |-

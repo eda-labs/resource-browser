@@ -50,7 +50,7 @@ schema:
                 minLength: 1
                 type: string
               stripeConnectorNodes:
-                description: List of stripe connector nodes in the Stripe.
+                description: List of nodes in the stripe connector.
                 items:
                   properties:
                     node:

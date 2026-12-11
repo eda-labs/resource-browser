@@ -86,7 +86,10 @@ schema:
           has7220IxrD2D3:
             description: |-
               Has7220IxrD2D3 is true when the network includes Nokia 7220 IXR D2 or D3 systems.
-              When true, group tag index ranges are validated against a maximum of 127.
+              When true, group tag index ranges are validated against a maximum of 255
+            type: boolean
+          has7220IxrD2D3Legacy:
+            description: Has7220IxrD2D3Legacy is true when the network includes Nokia 7220 IXR D2 or D3 systems with SRL version older 26.7.
             type: boolean
           has7220IxrD4D5:
             description: |-
@@ -116,6 +119,9 @@ schema:
         required:
           - groupTagPoolSegments
         type: object
+        x-kubernetes-validations:
+          - message: has7220IxrD2D3Legacy requires has7220IxrD2D3
+            rule: '!has(self.has7220IxrD2D3Legacy) || !self.has7220IxrD2D3Legacy || (has(self.has7220IxrD2D3) && self.has7220IxrD2D3)'
       status:
         description: |-
           GroupTagPoolSetupStatus defines the observed outcome of a

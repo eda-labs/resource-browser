@@ -26,10 +26,16 @@ schema:
           bfdEnabled:
             type: boolean
           bridgeDomain:
-            description: Router the IRBInterface is attached to
+            description: BridgeDomain the IRBInterface is attached to.
             type: string
           bridgeDomainConfiguredName:
             type: string
+          defaultRouters:
+            description: DefaultRouters the IRBInterface is attached to.
+            items:
+              type: string
+            type: array
+            x-kubernetes-list-type: set
           interfaces:
             items:
               properties:
@@ -82,14 +88,14 @@ schema:
               type: object
             type: array
           router:
-            description: Router the IRBInterface is attached to
+            description: Router the IRBInterface is attached to. Empty when attached to DefaultRouters.
             type: string
           routerConfiguredName:
+            description: On-box network-instance or VRF name the IRBInterface is attached to.
             type: string
         required:
           - bridgeDomain
           - bridgeDomainConfiguredName
-          - router
           - routerConfiguredName
         type: object
       status:

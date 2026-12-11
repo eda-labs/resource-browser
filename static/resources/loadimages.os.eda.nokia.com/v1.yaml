@@ -52,7 +52,7 @@ schema:
                 description: |-
                   Activate the image after loading.
                   The no_reboot option will be set to true for the gNOI OS Activate RPC, so the node will not be rebooted after activation.
-                   It is expected to run the RebootNode workflow separately to handle reboots after images are loaded and activated.
+                  It is expected to run the RebootNode workflow separately to handle reboots after images are loaded and activated.
                 type: boolean
               force:
                 default: false

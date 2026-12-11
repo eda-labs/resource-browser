@@ -50,7 +50,7 @@ schema:
             type: array
             x-kubernetes-list-type: set
           servers:
-            description: A list of DNS servers, each entry in the list can either be an IP address or an FQDN.
+            description: A list of DNS servers, each entry in the list must be an IP address.
             items:
               type: string
             maxItems: 3

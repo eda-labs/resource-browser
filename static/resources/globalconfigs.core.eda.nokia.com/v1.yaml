@@ -54,7 +54,12 @@ schema:
                 type: string
               relaxDomainNameEnforcement:
                 default: false
-                description: Relax enforcement of client origins from configured cluster.external.domainName
+                description: |-
+                  Relax enforcement of client origins from configured cluster.external.domainName
+                  Limitations:
+                   * Relaxed enforcement introduces security risks. False is recommended for production deployments.
+                   * HTTP proxies using oauthProxy type authentication may not work with relaxed enforcement.
+                   * Changing this value requires an EDA cluster restart
                 type: boolean
             type: object
         required:

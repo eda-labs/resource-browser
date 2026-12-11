@@ -68,9 +68,7 @@ schema:
                     description: Enables CRC monitoring on the interface.
                     type: boolean
                   signalDegrade:
-                    description: |-
-                      Signal degrade threshold configuration.
-                      eda:ui:title="Signal Degrade"
+                    description: Signal degrade threshold configuration.
                     properties:
                       exponent:
                         description: Threshold exponent for the signal degrade condition.
@@ -89,9 +87,7 @@ schema:
                       - multiplier
                     type: object
                   signalFailure:
-                    description: |-
-                      Signal failure threshold configuration.
-                      eda:ui:title="Signal Failure"
+                    description: Signal failure threshold configuration.
                     properties:
                       exponent:
                         description: Threshold exponent for the signal failure condition.

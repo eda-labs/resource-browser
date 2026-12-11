@@ -1,0 +1,113 @@
+name: v1
+schema:
+  openAPIV3Schema:
+    description: |-
+      TemplateInstanceState is derived for each template instance whose TemplateDefinition projects
+      status; the template instance state script fills in the template instance's status from it.
+    properties:
+      apiVersion:
+        description: |-
+          APIVersion defines the versioned schema of this representation of an object.
+          Servers should convert recognized schemas to the latest internal value, and
+          may reject unrecognized values.
+          More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+        type: string
+      kind:
+        description: |-
+          Kind is a string value representing the REST resource this object represents.
+          Servers may infer this from the endpoint the client submits requests to.
+          Cannot be updated.
+          In CamelCase.
+          More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+        type: string
+      metadata:
+        type: object
+      spec:
+        description: TemplateInstanceStateSpec is everything needed to fill in the status of a template instance.
+        properties:
+          instance:
+            description: Template instance whose status is filled in.
+            properties:
+              group:
+                type: string
+              kind:
+                type: string
+              name:
+                type: string
+              version:
+                type: string
+            required:
+              - group
+              - kind
+              - name
+              - version
+            type: object
+          sources:
+            description: |-
+              Resources the template instance's status is read from, resolved from the TemplateDefinition's
+              schema.status.
+            items:
+              description: |-
+                TemplateStatusSource is a resource a template instance derived and the status fields read from
+                it.
+              properties:
+                fields:
+                  items:
+                    description: |-
+                      TemplateStatusField is one status field of a template instance and where its value is in the
+                      source resource.
+                    properties:
+                      name:
+                        description: |-
+                          Path of the field in the template instance status, e.g. frontend.router.vni or vnets[0].router.state;
+                          a list element must already be in values.
+                        type: string
+                      path:
+                        description: Path of the value in the source resource, e.g. status.operationalState or status.ips[0].
+                        type: string
+                    required:
+                      - name
+                      - path
+                    type: object
+                  type: array
+                  x-kubernetes-list-map-keys:
+                    - name
+                  x-kubernetes-list-type: map
+                group:
+                  type: string
+                id:
+                  description: |-
+                    Id of the resource in the TemplateDefinition; a resource in a forEach loop is a source once
+                    per iteration it is read in.
+                  type: string
+                kind:
+                  type: string
+                name:
+                  type: string
+                namespace:
+                  type: string
+                version:
+                  type: string
+              required:
+                - group
+                - id
+                - kind
+                - name
+                - namespace
+                - version
+              type: object
+            type: array
+            x-kubernetes-list-type: atomic
+          values:
+            description: |-
+              Status values resolved when the template instance was expanded, laid out as the template
+              instance status (which
+              sets the length of its lists); the fields read from the sources are filled in over them.
+            type: object
+            x-kubernetes-preserve-unknown-fields: true
+        required:
+          - instance
+        type: object
+    type: object
+served: true
+storage: true
