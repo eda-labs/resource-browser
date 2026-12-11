@@ -31,7 +31,7 @@ schema:
               type: string
             type: array
           nodes:
-            description: ' TopoNodes to discover components for.'
+            description: TopoNodes to discover components for.
             items:
               type: string
             type: array

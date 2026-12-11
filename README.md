@@ -2,7 +2,8 @@
 
 ## Generating
 
-Requires `yq` and `kubectl`.
+Requires `kubectl`, `uv` and [mikefarah/yq](https://github.com/mikefarah/yq) v4+
+(not the Python `yq` package, which is a jq wrapper and has incompatible syntax).
 
 ```bash
 bash static/get-crds.sh

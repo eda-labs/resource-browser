@@ -111,7 +111,7 @@ schema:
             type: object
             x-kubernetes-validations:
               - message: exactly one of the fields in [workflowRef query http] must be set
-                rule: '[has(self.workflowRef),has(self.query),has(self.http)].filter(x,x==true).size() == 1'
+                rule: (has(self.workflowRef)?1:0)+(has(self.query)?1:0)+(has(self.http)?1:0) == 1
           title:
             description: A human friendly title for the tool
             type: string

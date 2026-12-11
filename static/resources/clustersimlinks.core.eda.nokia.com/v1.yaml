@@ -49,15 +49,23 @@ schema:
                   properties:
                     interface:
                       description: Normalized name of the interface/port, e.g. ethernet-1-1.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     interfaceResource:
                       description: Reference to an Interface.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     namespace:
                       description: Namespace of the referenced resource.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     node:
                       description: Reference to a TopoNode.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                   required:
                     - interfaceResource
@@ -69,15 +77,23 @@ schema:
                   properties:
                     interface:
                       description: Normalized name of the interface/port, e.g. ethernet-1-1.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     interfaceResource:
                       description: Reference to an Interface.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     namespace:
                       description: Namespace of the referenced resource.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     node:
                       description: Reference to a TopoNode.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                   required:
                     - interfaceResource

@@ -197,7 +197,6 @@ schema:
                         minimum: 0
                         type: integer
                     required:
-                      - maximumBurstSizeBytes
                       - queue
                     type: object
                   type: array

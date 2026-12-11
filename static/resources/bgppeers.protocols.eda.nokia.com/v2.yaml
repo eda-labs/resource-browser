@@ -279,6 +279,7 @@ schema:
           localPreference:
             description: Local Preference attribute added to received routes from the BGP peers, also sets local preference for generated routes.
             format: int64
+            maximum: 4294967295
             minimum: 0
             type: integer
           multiHopMaxHop:

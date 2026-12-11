@@ -6,11 +6,15 @@ additionalPrinterColumns:
     jsonPath: .spec.enabled
     name: Enabled
     type: string
+  - description: whether PipelineDefinition is valid
+    jsonPath: .status.valid
+    name: Valid
+    type: string
 name: v1
 schema:
   openAPIV3Schema:
     description: |-
-      A PipelineDefinition describes a pipeline of jobs and steps, and the
+      PipelineDefinition describes a pipeline of jobs and steps, and the
       triggers that start it.
     properties:
       apiVersion:
@@ -168,6 +172,11 @@ schema:
                   x-kubernetes-list-map-keys:
                     - name
                   x-kubernetes-list-type: map
+                revert:
+                  description: Forward native transaction jobs to revert, in listed order. Only valid in rollback.jobs.
+                  items:
+                    type: string
+                  type: array
                 runsIn:
                   description: |-
                     The built-in image to run the job's steps in.
@@ -215,6 +224,12 @@ schema:
                       run:
                         description: The command to execute.
                         type: string
+                      shell:
+                        description: The shell that runs `run`; defaults to sh.
+                        enum:
+                          - sh
+                          - bash
+                        type: string
                       timeoutMinutes:
                         description: How many minutes the step may run before it is cancelled.
                         minimum: 1
@@ -225,6 +240,117 @@ schema:
                   description: How many minutes the job may run before it is cancelled.
                   minimum: 1
                   type: integer
+                transaction:
+                  description: Runs one transaction containing the resolved resources.
+                  properties:
+                    dryRun:
+                      type: boolean
+                    force:
+                      type: boolean
+                    resources:
+                      items:
+                        description: TransactionResourceSpec is a resource template in a transaction job.
+                        properties:
+                          forEach:
+                            items:
+                              description: TransactionLoopSpec deliberately does not depend on the template LoopSpec.
+                              properties:
+                                as:
+                                  pattern: ^[a-zA-Z_][a-zA-Z0-9_]*$
+                                  type: string
+                                list:
+                                  type: string
+                                range:
+                                  description: TransactionRangeSpec defines inclusive integer bounds, with positive step.
+                                  properties:
+                                    from:
+                                      anyOf:
+                                        - type: integer
+                                        - type: string
+                                      x-kubernetes-int-or-string: true
+                                    step:
+                                      anyOf:
+                                        - type: integer
+                                        - type: string
+                                      x-kubernetes-int-or-string: true
+                                    to:
+                                      anyOf:
+                                        - type: integer
+                                        - type: string
+                                      x-kubernetes-int-or-string: true
+                                  required:
+                                    - from
+                                    - to
+                                  type: object
+                              required:
+                                - as
+                              type: object
+                              x-kubernetes-validations:
+                                - message: a loop is either a range or a list
+                                  rule: has(self.range) != has(self.list)
+                            maxItems: 3
+                            type: array
+                            x-kubernetes-list-map-keys:
+                              - as
+                            x-kubernetes-list-type: map
+                          gvk:
+                            description: Identifies a resource type by group, version and kind.
+                            properties:
+                              group:
+                                minLength: 1
+                                type: string
+                              kind:
+                                minLength: 1
+                                type: string
+                              version:
+                                minLength: 1
+                                type: string
+                            required:
+                              - group
+                              - kind
+                              - version
+                            type: object
+                          metadata:
+                            description: |-
+                              TransactionResourceMetadata contains only author-controlled job metadata.
+                              Namespace is always supplied by the execution context.
+                            properties:
+                              annotations:
+                                nullable: true
+                                x-kubernetes-preserve-unknown-fields: true
+                              labels:
+                                nullable: true
+                                x-kubernetes-preserve-unknown-fields: true
+                              name:
+                                minLength: 1
+                                type: string
+                            required:
+                              - name
+                            type: object
+                          operation:
+                            enum:
+                              - create
+                              - update
+                              - apply
+                              - delete
+                              - patch
+                            type: string
+                          patch:
+                            nullable: true
+                            x-kubernetes-preserve-unknown-fields: true
+                          spec:
+                            nullable: true
+                            x-kubernetes-preserve-unknown-fields: true
+                        required:
+                          - gvk
+                          - metadata
+                          - operation
+                        type: object
+                      type: array
+                      x-kubernetes-list-type: atomic
+                  required:
+                    - resources
+                  type: object
                 uses:
                   description: A reusable workflow to invoke, in the form path/to/workflow.yaml.
                   type: string
@@ -269,6 +395,350 @@ schema:
             x-kubernetes-list-map-keys:
               - name
             x-kubernetes-list-type: map
+          rollback:
+            description: |-
+              Recovery to perform when this transaction runner fails. Requires a forward job with a commit dependency.
+              Omission selects automatic recovery for commit-gating pipelines; post-commit-only pipelines never roll back.
+            properties:
+              jobs:
+                items:
+                  description: |-
+                    One job in the pipeline: a set of steps run in a pod, a call to a
+                    reusable workflow defined elsewhere, or an EDA workflow to run.
+                  properties:
+                    allowFailure:
+                      description: Let the pipeline continue even if this job fails.
+                      type: boolean
+                    compareWith:
+                      description: The key of an earlier job running the same workflow, to compare results against.
+                      type: string
+                    container:
+                      description: |-
+                        A custom container to run the job in.
+                        Mutually exclusive with Runs In.
+                      properties:
+                        env:
+                          description: Environment variables set in the container.
+                          items:
+                            description: NameValue is a named string value in a Kubernetes list-map.
+                            properties:
+                              name:
+                                type: string
+                              value:
+                                type: string
+                            required:
+                              - name
+                              - value
+                            type: object
+                          type: array
+                          x-kubernetes-list-map-keys:
+                            - name
+                          x-kubernetes-list-type: map
+                        image:
+                          description: The container image to run.
+                          type: string
+                        options:
+                          description: Additional container configuration options.
+                          type: string
+                        ports:
+                          description: Ports to expose from the container.
+                          items:
+                            type: integer
+                          type: array
+                        volumes:
+                          description: Volumes to mount in the container.
+                          items:
+                            type: string
+                          type: array
+                      required:
+                        - image
+                      type: object
+                    description:
+                      description: A short description of the job.
+                      type: string
+                    env:
+                      description: Environment variables for this job, overriding pipeline-level values.
+                      items:
+                        description: NameValue is a named string value in a Kubernetes list-map.
+                        properties:
+                          name:
+                            type: string
+                          value:
+                            type: string
+                        required:
+                          - name
+                          - value
+                        type: object
+                      type: array
+                      x-kubernetes-list-map-keys:
+                        - name
+                      x-kubernetes-list-type: map
+                    if:
+                      description: A conditional expression; the job runs only if it evaluates to true.
+                      type: string
+                    name:
+                      description: Unique identifier for the job. Needs, compareWith and expressions refer to this name.
+                      type: string
+                    needs:
+                      description: Keys of jobs that must complete before this one starts.
+                      items:
+                        type: string
+                      type: array
+                    outputs:
+                      description: Outputs the job publishes, as a map of name to expression.
+                      items:
+                        description: NameValue is a named string value in a Kubernetes list-map.
+                        properties:
+                          name:
+                            type: string
+                          value:
+                            type: string
+                        required:
+                          - name
+                          - value
+                        type: object
+                      type: array
+                      x-kubernetes-list-map-keys:
+                        - name
+                      x-kubernetes-list-type: map
+                    revert:
+                      description: Forward native transaction jobs to revert, in listed order. Only valid in rollback.jobs.
+                      items:
+                        type: string
+                      type: array
+                    runsIn:
+                      description: |-
+                        The built-in image to run the job's steps in.
+                        Mutually exclusive with Container.
+                      enum:
+                        - eda-toolbox
+                        - eda-testman
+                      type: string
+                    steps:
+                      description: The steps to run in this job, in order.
+                      items:
+                        description: A single step within a job.
+                        properties:
+                          allowFailure:
+                            description: Continue with later steps even if this one fails.
+                            type: boolean
+                          env:
+                            description: Environment variables for this step, overriding job-level values.
+                            items:
+                              description: NameValue is a named string value in a Kubernetes list-map.
+                              properties:
+                                name:
+                                  type: string
+                                value:
+                                  type: string
+                              required:
+                                - name
+                                - value
+                              type: object
+                            type: array
+                            x-kubernetes-list-map-keys:
+                              - name
+                            x-kubernetes-list-type: map
+                          id:
+                            description: |-
+                              A unique identifier for the step; required if its outputs are
+                              referenced by later steps or jobs.
+                            type: string
+                          if:
+                            description: A conditional expression; the step runs only if it evaluates to true.
+                            type: string
+                          name:
+                            description: Name of the step.
+                            type: string
+                          run:
+                            description: The command to execute.
+                            type: string
+                          shell:
+                            description: The shell that runs `run`; defaults to sh.
+                            enum:
+                              - sh
+                              - bash
+                            type: string
+                          timeoutMinutes:
+                            description: How many minutes the step may run before it is cancelled.
+                            minimum: 1
+                            type: integer
+                        type: object
+                      type: array
+                    timeoutMinutes:
+                      description: How many minutes the job may run before it is cancelled.
+                      minimum: 1
+                      type: integer
+                    transaction:
+                      description: Runs one transaction containing the resolved resources.
+                      properties:
+                        dryRun:
+                          type: boolean
+                        force:
+                          type: boolean
+                        resources:
+                          items:
+                            description: TransactionResourceSpec is a resource template in a transaction job.
+                            properties:
+                              forEach:
+                                items:
+                                  description: TransactionLoopSpec deliberately does not depend on the template LoopSpec.
+                                  properties:
+                                    as:
+                                      pattern: ^[a-zA-Z_][a-zA-Z0-9_]*$
+                                      type: string
+                                    list:
+                                      type: string
+                                    range:
+                                      description: TransactionRangeSpec defines inclusive integer bounds, with positive step.
+                                      properties:
+                                        from:
+                                          anyOf:
+                                            - type: integer
+                                            - type: string
+                                          x-kubernetes-int-or-string: true
+                                        step:
+                                          anyOf:
+                                            - type: integer
+                                            - type: string
+                                          x-kubernetes-int-or-string: true
+                                        to:
+                                          anyOf:
+                                            - type: integer
+                                            - type: string
+                                          x-kubernetes-int-or-string: true
+                                      required:
+                                        - from
+                                        - to
+                                      type: object
+                                  required:
+                                    - as
+                                  type: object
+                                  x-kubernetes-validations:
+                                    - message: a loop is either a range or a list
+                                      rule: has(self.range) != has(self.list)
+                                maxItems: 3
+                                type: array
+                                x-kubernetes-list-map-keys:
+                                  - as
+                                x-kubernetes-list-type: map
+                              gvk:
+                                description: Identifies a resource type by group, version and kind.
+                                properties:
+                                  group:
+                                    minLength: 1
+                                    type: string
+                                  kind:
+                                    minLength: 1
+                                    type: string
+                                  version:
+                                    minLength: 1
+                                    type: string
+                                required:
+                                  - group
+                                  - kind
+                                  - version
+                                type: object
+                              metadata:
+                                description: |-
+                                  TransactionResourceMetadata contains only author-controlled job metadata.
+                                  Namespace is always supplied by the execution context.
+                                properties:
+                                  annotations:
+                                    nullable: true
+                                    x-kubernetes-preserve-unknown-fields: true
+                                  labels:
+                                    nullable: true
+                                    x-kubernetes-preserve-unknown-fields: true
+                                  name:
+                                    minLength: 1
+                                    type: string
+                                required:
+                                  - name
+                                type: object
+                              operation:
+                                enum:
+                                  - create
+                                  - update
+                                  - apply
+                                  - delete
+                                  - patch
+                                type: string
+                              patch:
+                                nullable: true
+                                x-kubernetes-preserve-unknown-fields: true
+                              spec:
+                                nullable: true
+                                x-kubernetes-preserve-unknown-fields: true
+                            required:
+                              - gvk
+                              - metadata
+                              - operation
+                            type: object
+                          type: array
+                          x-kubernetes-list-type: atomic
+                      required:
+                        - resources
+                      type: object
+                    uses:
+                      description: A reusable workflow to invoke, in the form path/to/workflow.yaml.
+                      type: string
+                    with:
+                      description: Inputs passed to the reusable workflow, or the spec of the Workflow to run.
+                      items:
+                        description: NameJSONValue is a named JSON value in a Kubernetes list-map.
+                        properties:
+                          name:
+                            type: string
+                          value:
+                            x-kubernetes-preserve-unknown-fields: true
+                        required:
+                          - name
+                          - value
+                        type: object
+                      type: array
+                      x-kubernetes-list-map-keys:
+                        - name
+                      x-kubernetes-list-type: map
+                    workflow:
+                      description: Runs an EDA workflow of this group, version and kind; the workflow's spec is given in With.
+                      properties:
+                        group:
+                          minLength: 1
+                          type: string
+                        kind:
+                          minLength: 1
+                          type: string
+                        version:
+                          minLength: 1
+                          type: string
+                      required:
+                        - group
+                        - kind
+                        - version
+                      type: object
+                  required:
+                    - name
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                  - name
+                x-kubernetes-list-type: map
+              mode:
+                description: Omission infers custom for nonempty jobs, otherwise automatic.
+                enum:
+                  - automatic
+                  - custom
+                  - none
+                type: string
+              revertCommit:
+                description: Any false setting preserves the shared transaction for the entire runner.
+                type: boolean
+              timeoutMinutes:
+                description: Defaults to thirty minutes in PipelineEngine.
+                minimum: 1
+                type: integer
+            type: object
           transaction:
             description: Inputs to extract from the transaction that triggered this pipeline.
             properties:
@@ -489,6 +959,7 @@ schema:
             description: |-
               True when the definition has all required fields and passes validation checks,
               e.g. no circular dependencies, and valid workflow references and job dependencies.
+              unset until the definition has been validated, ie  spec.Enabled is false
             type: boolean
           validationError:
             description: Describes the validation failure when the definition is not valid.

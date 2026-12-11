@@ -35,7 +35,7 @@ schema:
                   It's case sensitive and support the star (*) character as a wildcard.
                 type: string
               port:
-                description: TCP Port of the target service.
+                description: TCP port of the target service.
                 format: int64
                 maximum: 65535
                 minimum: 1

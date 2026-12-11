@@ -26,6 +26,7 @@ schema:
           interval:
             default: 5m
             description: Interval specifies how often the volume check runs.
+            pattern: ^-?([0-9]+(\.[0-9]+)?(ns|us|µs|μs|ms|s|m|h))+$
             type: string
           namespace:
             description: |-

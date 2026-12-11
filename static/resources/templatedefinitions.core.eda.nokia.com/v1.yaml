@@ -1,0 +1,652 @@
+additionalPrinterColumns:
+  - jsonPath: .spec.family
+    name: Family
+    type: string
+  - jsonPath: .spec.revision
+    name: Revision
+    type: integer
+  - jsonPath: .spec.schema.names.kind
+    name: Instance Kind
+    type: string
+name: v1
+schema:
+  openAPIV3Schema:
+    description: |-
+      TemplateDefinition declares a reusable, parameterized template that expands into multiple downstream CRs.
+      On publish the controller validates input constraints against downstream CRD schemas, rewrites
+      expression-based UI annotations, and emits the generated template (CRD).
+    properties:
+      apiVersion:
+        description: |-
+          APIVersion defines the versioned schema of this representation of an object.
+          Servers should convert recognized schemas to the latest internal value, and
+          may reject unrecognized values.
+          More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+        type: string
+      kind:
+        description: |-
+          Kind is a string value representing the REST resource this object represents.
+          Servers may infer this from the endpoint the client submits requests to.
+          Cannot be updated.
+          In CamelCase.
+          More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+        type: string
+      metadata:
+        type: object
+      spec:
+        description: 'Generate a template (CRD) with its: schema (including inputs, GVK and status), the resource to emit, the UI presentation and the revision info for migration handling.'
+        properties:
+          family:
+            description: Using the same family name for all revisions of the same template (e.g. l3-service), enables migration between revisions of the same template family. The TD's own name must be
+            type: string
+          resources:
+            description: Downstream resources that instances of this template will emit.
+            items:
+              description: |-
+                TemplateResource is one resources[] entry: either a single derived CR (gvk, metadata, spec) or a
+                loop (forEach, with item or items) that emits its resources once per iteration with the loop
+                variables bound. This is the same loop as a field loop in spec (see TemplateResourceItem.Spec):
+                forEach is a list of loops evaluated as nested for-loops (later bounds may reference earlier
+                variables), and items are leaf resources. Keeping items a separate type avoids a recursive
+                schema, which CRDs cannot express.
+
+                TemplateDefinition uses a list of these to declare its expansion. Derived resources are
+                identified by GVK plus emitted name, and by id in expressions. The engine checks that an entry
+                is one form or the other.
+              properties:
+                forEach:
+                  description: |-
+                    Loops of a loop entry, outermost first. Each binds its variable (as) for the bounds of
+                    later loops and for the items.
+                  items:
+                    description: 'LoopSpec is one loop of a forEach: it loops over either an inclusive integer range or a list.'
+                    properties:
+                      as:
+                        description: |-
+                          Variable name bound inside the loop, e.g. i for ${{ i }}. Must not exist in spec,
+                          metadata, a resource kind or id, or an enclosing loop.
+                        pattern: ^[a-zA-Z_][a-zA-Z0-9_]*$
+                        type: string
+                      list:
+                        description: |-
+                          The List field of a loop gives the loop its list. The engine evaluates the expression once, gets a list, and runs the loop body once per element. During each iteration, the name in As holds the current element. Use ${{ spec.routes }} for a
+                          required list, or ${{ spec.?routes.orValue([]) }} so an absent optional list loops zero times.
+                        type: string
+                      range:
+                        description: Inclusive integer range to loop over.
+                        properties:
+                          from:
+                            anyOf:
+                              - type: integer
+                              - type: string
+                            x-kubernetes-int-or-string: true
+                          step:
+                            anyOf:
+                              - type: integer
+                              - type: string
+                            description: Increment, default 1; must evaluate to a positive integer.
+                            x-kubernetes-int-or-string: true
+                          to:
+                            anyOf:
+                              - type: integer
+                              - type: string
+                            x-kubernetes-int-or-string: true
+                        required:
+                          - from
+                          - to
+                        type: object
+                    required:
+                      - as
+                    type: object
+                    x-kubernetes-validations:
+                      - message: a loop is either a range or a list
+                        rule: has(self.range) != has(self.list)
+                  type: array
+                  x-kubernetes-list-map-keys:
+                    - as
+                  x-kubernetes-list-type: map
+                gvk:
+                  description: |-
+                    GVK of the emitted CR, typically an app (CRD) from the EDA store.
+                    (services.eda.nokia.com/v2 VirtualNetwork, filters.eda.nokia.com/v1
+                    Filter, ...).
+                  properties:
+                    group:
+                      type: string
+                    kind:
+                      type: string
+                    version:
+                      type: string
+                  required:
+                    - group
+                    - kind
+                    - version
+                  type: object
+                id:
+                  description: |-
+                    Local handle used to address this resource from expressions elsewhere in the TD:
+                    ${{<id>.<path>}} in schema.status[] value expressions and in the spec of other
+                    resources[] entries. Must be unique across resources[] within a TD.
+                  maxLength: 63
+                  pattern: ^[a-zA-Z_][a-zA-Z0-9_]*$
+                  type: string
+                includeWhen:
+                  description: |-
+                    Optional boolean expression; omit this resource when it evaluates false, e.g.
+                    ${{ has(spec.staticPrefix) }}.
+                  type: string
+                item:
+                  description: When using a ForEach loop where exactly one resource is emitted per iteration.
+                  properties:
+                    gvk:
+                      description: |-
+                        GVK of the emitted CR, typically an app (CRD) from the EDA store.
+                        (services.eda.nokia.com/v2 VirtualNetwork, filters.eda.nokia.com/v1
+                        Filter, ...).
+                      properties:
+                        group:
+                          type: string
+                        kind:
+                          type: string
+                        version:
+                          type: string
+                      required:
+                        - group
+                        - kind
+                        - version
+                      type: object
+                    id:
+                      description: |-
+                        Local handle used to address this resource from expressions elsewhere in the TD:
+                        ${{<id>.<path>}} in schema.status[] value expressions and in the spec of other
+                        resources[] entries. Must be unique across resources[] within a TD.
+                      maxLength: 63
+                      pattern: ^[a-zA-Z_][a-zA-Z0-9_]*$
+                      type: string
+                    includeWhen:
+                      description: |-
+                        Optional boolean expression; omit this resource when it evaluates false, e.g.
+                        ${{ has(spec.staticPrefix) }}.
+                      type: string
+                    metadata:
+                      description: |-
+                        Metadata of the emitted CR: name (required), namespace, labels and annotations, each an
+                        expression like spec. Required for every resource. Inside the metadata block,
+                        ${{ metadata.<field> }} and ${{ spec.<path> }} refer to the template instance, not to
+                        the CR being built, for example labels: ${{ metadata.labels }} adds every label of the template instance to the emitted CR.
+                        A TemplateDefinition's resources[] entry is either a single resource or a loop entry: a loop entry (forEach)
+                        takes no metadata of its own; set it on its item or each of its items instead.
+                      properties:
+                        annotations:
+                          description: |-
+                            Annotations of the emitted CR, in the same map-or-expression form as Labels, e.g.
+                            ${{ metadata.annotations }}.
+                          type: object
+                          x-kubernetes-preserve-unknown-fields: true
+                        labels:
+                          description: |-
+                            Labels of the emitted CR: either a map whose values may be expressions
+                            ({team: ${{ metadata.labels["team"] }}, role: scale}) or a single expression producing a
+                            map, e.g. ${{ metadata.labels }} copies every label from the template instance to the emitted CR, or
+                            '${{ merge(metadata.labels, {"eda.nokia.com/role": "scale"}) }}' copies every label from the
+                            template instance and adds one (the new value wins if the key already exists).
+                            Values must evaluate to scalars and are stringified. An optional that is empty omits its
+                            key, so test: ${{ metadata.labels.?test }} copies the label only when the template instance has it;
+                            .orValue("x") supplies a default instead.
+                          type: object
+                          x-kubernetes-preserve-unknown-fields: true
+                        name:
+                          description: Expression for the emitted CR's name, e.g. my-${{ metadata.name }} or my-${{ idx }} inside a loop. Must be unique per GVK and namespace across the whole expansion.
+                          minLength: 1
+                          type: string
+                        namespace:
+                          description: |-
+                            Optional expression for the emitted CR's namespace, e.g. ${{ target }} when looping over
+                            a list of namespaces. Defaults to the template instance's namespace.
+                          type: string
+                      required:
+                        - name
+                      type: object
+                    spec:
+                      description: |-
+                        Emitted resource spec. Values are CEL expressions in ${{ }} delimiters: the template
+                        instance's inputs as spec.<path>, its metadata as metadata.<field>, loop variables by their `as`
+                        name, and earlier emitted resources by kind as <Kind>.<path> or by id as <id>.<path>
+                        (the same-iteration sibling inside a loop entry; the list of emitted CRs after it). A
+                        value that is exactly one ${{ }} keeps the expression's type; any surrounding text makes
+                        it a string.
+
+                        The spec must conform to the CRD of the resource's gvk. The CRD's full validation applies to each emitted CR.
+
+                        List elements can be generated with a field loop, the same loop as a resources[] entry: a
+                        list element {forEach, includeWhen, item or items} is replaced by its item (or every
+                        element of items) once per iteration whose optional includeWhen holds, so literal and
+                        generated elements can be mixed. Its variables are visible only inside item / items, e.g.
+                          prefixes:
+                            - 192.168.0.0/24
+                            - forEach: [{as: j, range: {from: 1, to: 4}}]
+                              item: 10.0.${{ j }}.0/24
+                        For a list whose elements have a forEach field of their own, spell the loop's keys with a $
+                        ($forEach, $includeWhen, $item, $items); inside its items, forEach is then an ordinary field.
+
+                        YAML notes: ${{ cannot appear inside flow collections ([..] / {..}) because { opens a
+                        mapping, so use block lists; an expression containing ": " (e.g. a ternary) or " #"
+                        must be quoted; and YAML 1.1 booleans (y, n, yes, no, on, off) cannot be used bare as
+                        loop names or values.
+
+                        This wiring is authoritative for validation transfer: the subsumption
+                        checker collects every downstream field an input reaches here (an input
+                        may fan out to several destinations) and validates the declared
+                        constraints against the intersection of those fields' constraints.
+                      type: object
+                      x-kubernetes-preserve-unknown-fields: true
+                  type: object
+                items:
+                  description: |-
+                    When using a ForEach loop where a loop emits multiple resources together per iteration. An item may reference an
+                    earlier item of the same iteration by kind (${{ StaticRoute.spec.router }}) or by id
+                    (${{ staticRoute.spec.router }}). Each item's includeWhen is evaluated per iteration.
+                  items:
+                    description: |-
+                      TemplateResourceItem is a single derived CR: the leaf form of TemplateResource, also used for
+                      the item and items of a loop entry.
+                    properties:
+                      gvk:
+                        description: |-
+                          GVK of the emitted CR, typically an app (CRD) from the EDA store.
+                          (services.eda.nokia.com/v2 VirtualNetwork, filters.eda.nokia.com/v1
+                          Filter, ...).
+                        properties:
+                          group:
+                            type: string
+                          kind:
+                            type: string
+                          version:
+                            type: string
+                        required:
+                          - group
+                          - kind
+                          - version
+                        type: object
+                      id:
+                        description: |-
+                          Local handle used to address this resource from expressions elsewhere in the TD:
+                          ${{<id>.<path>}} in schema.status[] value expressions and in the spec of other
+                          resources[] entries. Must be unique across resources[] within a TD.
+                        maxLength: 63
+                        pattern: ^[a-zA-Z_][a-zA-Z0-9_]*$
+                        type: string
+                      includeWhen:
+                        description: |-
+                          Optional boolean expression; omit this resource when it evaluates false, e.g.
+                          ${{ has(spec.staticPrefix) }}.
+                        type: string
+                      metadata:
+                        description: |-
+                          Metadata of the emitted CR: name (required), namespace, labels and annotations, each an
+                          expression like spec. Required for every resource. Inside the metadata block,
+                          ${{ metadata.<field> }} and ${{ spec.<path> }} refer to the template instance, not to
+                          the CR being built, for example labels: ${{ metadata.labels }} adds every label of the template instance to the emitted CR.
+                          A TemplateDefinition's resources[] entry is either a single resource or a loop entry: a loop entry (forEach)
+                          takes no metadata of its own; set it on its item or each of its items instead.
+                        properties:
+                          annotations:
+                            description: |-
+                              Annotations of the emitted CR, in the same map-or-expression form as Labels, e.g.
+                              ${{ metadata.annotations }}.
+                            type: object
+                            x-kubernetes-preserve-unknown-fields: true
+                          labels:
+                            description: |-
+                              Labels of the emitted CR: either a map whose values may be expressions
+                              ({team: ${{ metadata.labels["team"] }}, role: scale}) or a single expression producing a
+                              map, e.g. ${{ metadata.labels }} copies every label from the template instance to the emitted CR, or
+                              '${{ merge(metadata.labels, {"eda.nokia.com/role": "scale"}) }}' copies every label from the
+                              template instance and adds one (the new value wins if the key already exists).
+                              Values must evaluate to scalars and are stringified. An optional that is empty omits its
+                              key, so test: ${{ metadata.labels.?test }} copies the label only when the template instance has it;
+                              .orValue("x") supplies a default instead.
+                            type: object
+                            x-kubernetes-preserve-unknown-fields: true
+                          name:
+                            description: Expression for the emitted CR's name, e.g. my-${{ metadata.name }} or my-${{ idx }} inside a loop. Must be unique per GVK and namespace across the whole expansion.
+                            minLength: 1
+                            type: string
+                          namespace:
+                            description: |-
+                              Optional expression for the emitted CR's namespace, e.g. ${{ target }} when looping over
+                              a list of namespaces. Defaults to the template instance's namespace.
+                            type: string
+                        required:
+                          - name
+                        type: object
+                      spec:
+                        description: |-
+                          Emitted resource spec. Values are CEL expressions in ${{ }} delimiters: the template
+                          instance's inputs as spec.<path>, its metadata as metadata.<field>, loop variables by their `as`
+                          name, and earlier emitted resources by kind as <Kind>.<path> or by id as <id>.<path>
+                          (the same-iteration sibling inside a loop entry; the list of emitted CRs after it). A
+                          value that is exactly one ${{ }} keeps the expression's type; any surrounding text makes
+                          it a string.
+
+                          The spec must conform to the CRD of the resource's gvk. The CRD's full validation applies to each emitted CR.
+
+                          List elements can be generated with a field loop, the same loop as a resources[] entry: a
+                          list element {forEach, includeWhen, item or items} is replaced by its item (or every
+                          element of items) once per iteration whose optional includeWhen holds, so literal and
+                          generated elements can be mixed. Its variables are visible only inside item / items, e.g.
+                            prefixes:
+                              - 192.168.0.0/24
+                              - forEach: [{as: j, range: {from: 1, to: 4}}]
+                                item: 10.0.${{ j }}.0/24
+                          For a list whose elements have a forEach field of their own, spell the loop's keys with a $
+                          ($forEach, $includeWhen, $item, $items); inside its items, forEach is then an ordinary field.
+
+                          YAML notes: ${{ cannot appear inside flow collections ([..] / {..}) because { opens a
+                          mapping, so use block lists; an expression containing ": " (e.g. a ternary) or " #"
+                          must be quoted; and YAML 1.1 booleans (y, n, yes, no, on, off) cannot be used bare as
+                          loop names or values.
+
+                          This wiring is authoritative for validation transfer: the subsumption
+                          checker collects every downstream field an input reaches here (an input
+                          may fan out to several destinations) and validates the declared
+                          constraints against the intersection of those fields' constraints.
+                        type: object
+                        x-kubernetes-preserve-unknown-fields: true
+                    type: object
+                  type: array
+                metadata:
+                  description: |-
+                    Metadata of the emitted CR: name (required), namespace, labels and annotations, each an
+                    expression like spec. Required for every resource. Inside the metadata block,
+                    ${{ metadata.<field> }} and ${{ spec.<path> }} refer to the template instance, not to
+                    the CR being built, for example labels: ${{ metadata.labels }} adds every label of the template instance to the emitted CR.
+                    A TemplateDefinition's resources[] entry is either a single resource or a loop entry: a loop entry (forEach)
+                    takes no metadata of its own; set it on its item or each of its items instead.
+                  properties:
+                    annotations:
+                      description: |-
+                        Annotations of the emitted CR, in the same map-or-expression form as Labels, e.g.
+                        ${{ metadata.annotations }}.
+                      type: object
+                      x-kubernetes-preserve-unknown-fields: true
+                    labels:
+                      description: |-
+                        Labels of the emitted CR: either a map whose values may be expressions
+                        ({team: ${{ metadata.labels["team"] }}, role: scale}) or a single expression producing a
+                        map, e.g. ${{ metadata.labels }} copies every label from the template instance to the emitted CR, or
+                        '${{ merge(metadata.labels, {"eda.nokia.com/role": "scale"}) }}' copies every label from the
+                        template instance and adds one (the new value wins if the key already exists).
+                        Values must evaluate to scalars and are stringified. An optional that is empty omits its
+                        key, so test: ${{ metadata.labels.?test }} copies the label only when the template instance has it;
+                        .orValue("x") supplies a default instead.
+                      type: object
+                      x-kubernetes-preserve-unknown-fields: true
+                    name:
+                      description: Expression for the emitted CR's name, e.g. my-${{ metadata.name }} or my-${{ idx }} inside a loop. Must be unique per GVK and namespace across the whole expansion.
+                      minLength: 1
+                      type: string
+                    namespace:
+                      description: |-
+                        Optional expression for the emitted CR's namespace, e.g. ${{ target }} when looping over
+                        a list of namespaces. Defaults to the template instance's namespace.
+                      type: string
+                  required:
+                    - name
+                  type: object
+                spec:
+                  description: |-
+                    Emitted resource spec. Values are CEL expressions in ${{ }} delimiters: the template
+                    instance's inputs as spec.<path>, its metadata as metadata.<field>, loop variables by their `as`
+                    name, and earlier emitted resources by kind as <Kind>.<path> or by id as <id>.<path>
+                    (the same-iteration sibling inside a loop entry; the list of emitted CRs after it). A
+                    value that is exactly one ${{ }} keeps the expression's type; any surrounding text makes
+                    it a string.
+
+                    The spec must conform to the CRD of the resource's gvk. The CRD's full validation applies to each emitted CR.
+
+                    List elements can be generated with a field loop, the same loop as a resources[] entry: a
+                    list element {forEach, includeWhen, item or items} is replaced by its item (or every
+                    element of items) once per iteration whose optional includeWhen holds, so literal and
+                    generated elements can be mixed. Its variables are visible only inside item / items, e.g.
+                      prefixes:
+                        - 192.168.0.0/24
+                        - forEach: [{as: j, range: {from: 1, to: 4}}]
+                          item: 10.0.${{ j }}.0/24
+                    For a list whose elements have a forEach field of their own, spell the loop's keys with a $
+                    ($forEach, $includeWhen, $item, $items); inside its items, forEach is then an ordinary field.
+
+                    YAML notes: ${{ cannot appear inside flow collections ([..] / {..}) because { opens a
+                    mapping, so use block lists; an expression containing ": " (e.g. a ternary) or " #"
+                    must be quoted; and YAML 1.1 booleans (y, n, yes, no, on, off) cannot be used bare as
+                    loop names or values.
+
+                    This wiring is authoritative for validation transfer: the subsumption
+                    checker collects every downstream field an input reaches here (an input
+                    may fan out to several destinations) and validates the declared
+                    constraints against the intersection of those fields' constraints.
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+              type: object
+              x-kubernetes-validations:
+                - message: a single resource needs gvk and metadata.name
+                  rule: has(self.gvk) == has(self.metadata)
+            minItems: 1
+            type: array
+          revision:
+            default: 1
+            description: Revision counter, defaults to 1.
+            format: int64
+            minimum: 1
+            type: integer
+          schema:
+            description: |-
+              TemplateSchema declares a generated template: its group, kind name, schema, and the status projected
+              back onto template instances (CRs of that kind).
+            properties:
+              group:
+                description: API group of the generated template, e.g. servicetemplates.eda.nokia.com.
+                pattern: ^[a-z][a-z0-9.-]*\.[a-z][a-z0-9.-]*$
+                type: string
+              names:
+                description: |-
+                  Kubernetes names of the generated template (CRD). Only kind is required; singular, plural and listKind default
+                  from it.
+                properties:
+                  kind:
+                    description: Kind of the template, e.g. L3Service.
+                    maxLength: 63
+                    pattern: ^[A-Z][A-Za-z0-9]*$
+                    type: string
+                  listKind:
+                    description: ListKind of the template (e.g. L3ServiceList). Defaults to <kind>List.
+                    maxLength: 63
+                    pattern: ^[A-Z][A-Za-z0-9]*$
+                    type: string
+                  plural:
+                    description: Plural name of the template (e.g. l3services). Defaults to the pluralized singular.
+                    maxLength: 63
+                    pattern: ^[a-z]([-a-z0-9]*[a-z0-9])?$
+                    type: string
+                  singular:
+                    description: Singular name of the template (e.g. l3service). Defaults to the lowercased kind.
+                    maxLength: 63
+                    pattern: ^[a-z]([-a-z0-9]*[a-z0-9])?$
+                    type: string
+                required:
+                  - kind
+                type: object
+              openAPIV3Schema:
+                description: |-
+                  OpenAPIV3Schema is the schema of the generated template (CRD): an OpenAPI v3 object schema with .spec (the
+                  input form) and optionally .status (the types of the projected status fields).
+                  EDA UI renders the template schema form based on the kubectl and EDA UI annotations. These are inline under x-eda-nokia-com, including the root ones (ui-default-columns, ...), and CEL rules under x-kubernetes-validations. The CRD's kubectl columns are derived from ui-default-columns.
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
+              status:
+                description: |-
+                  Status originated from downstream CRs projected onto template instances
+                  (CRs of the generated template kind).
+                  Each entry's name is a status field declared in OpenAPIV3Schema properties.status, which must
+                  declare exactly these fields. Its value is laid out like the declared field: objects, lists
+                  whose elements may be forEach loops as in a resource's spec, and values. A value that is a
+                  single reference to a field of a resource by id (e.g.
+                  ${{ bridgeDomain.status.operationalState }} or ${{ vlan.status.operationalState }}) is copied, a
+                  property at a time for an object declared with properties; a reference under status follows
+                  the resource. Any other value is resolved when the template instance is expanded and may not read a
+                  resource's status.
+
+                  A resource in a forEach loop is read inside status loops over the same loop variables, and
+                  is the one emitted in the iteration where they had the same values: a status loop over vnet
+                  reads the router emitted for that vnet. A value reading a resource that was not emitted
+                  (omitted by includeWhen) is left out.
+                items:
+                  description: NameJSONValue is a named JSON value in a Kubernetes list-map.
+                  properties:
+                    name:
+                      type: string
+                    value:
+                      x-kubernetes-preserve-unknown-fields: true
+                  required:
+                    - name
+                    - value
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                  - name
+                x-kubernetes-list-type: map
+            required:
+              - group
+              - names
+              - openAPIV3Schema
+            type: object
+          ui:
+            description: How the generated template is presented in the UI navigation menu.
+            properties:
+              category:
+                description: Navigation menu category to present the template under. Defaults to Templates.
+                type: string
+              icon:
+                description: UI Icon for the template.
+                enum:
+                  - AdminAssign
+                  - AdminConnect
+                  - AdminLock
+                  - AdminSettings
+                  - AiIcon
+                  - AlarmListAdmin
+                  - AlarmListMerged
+                  - ArrowInOut
+                  - Attachment
+                  - Audit
+                  - BackhaulNode
+                  - BackhaulNodeCircle
+                  - Bulk
+                  - CheckCircleWarning
+                  - CloudUpgrade
+                  - Component
+                  - ComponentVirtual
+                  - Computer
+                  - Connection
+                  - ConnectionExternal
+                  - ConnectionInternal
+                  - ConnectionLt2P
+                  - Cpu
+                  - Database
+                  - DatabaseAuthentication
+                  - Deploy
+                  - DestinationSubnet
+                  - Distribution
+                  - EndPoint
+                  - Expand
+                  - ExportAll
+                  - Extender
+                  - Fan
+                  - FileCopy
+                  - FileJson
+                  - Filter
+                  - FilterAdd
+                  - FilterAuto
+                  - FindCircle
+                  - FormNumberField
+                  - FunctionControlPoint
+                  - Group
+                  - GroupCircle
+                  - HealthPercent
+                  - Hierarchy
+                  - Http
+                  - Hub
+                  - IcmpPing
+                  - Interface
+                  - Intranet
+                  - Ipoe
+                  - Label
+                  - Link
+                  - LinkAggregation
+                  - LinkAggregationGroupMultiple
+                  - LogicalObject
+                  - LogicalObjectGroup
+                  - LogList
+                  - Maintenance
+                  - MapIpDomain
+                  - NeNew
+                  - Network
+                  - Path
+                  - PathSingleVirtual
+                  - Plugin
+                  - Policy
+                  - PolicyCheck
+                  - Port
+                  - PowerSupply
+                  - Profile
+                  - ProfileAssign
+                  - Protocol
+                  - ResyncAction
+                  - Router
+                  - RouterCircle
+                  - RoutesManaged
+                  - Satellite
+                  - SecretKeys
+                  - Security
+                  - Service
+                  - ServiceData
+                  - Settings
+                  - ShowConnection
+                  - SiteMap
+                  - SplitLtr
+                  - Steering
+                  - Tag
+                  - Template
+                  - TerminalAction
+                  - TextOutline
+                  - ThresholdAlarm
+                  - TimeHistory
+                  - TimeLtr
+                  - TopoLeaf
+                  - TopoSpine
+                  - TopoSuperSpine
+                  - Traffic
+                  - TrafficCircle
+                  - TrafficQos
+                  - UpdateSettingsInternal
+                  - VirtualCode
+                  - Workflow
+                  - WorkflowActivation
+                  - WorkflowExecution
+                type: string
+              name:
+                description: UI name of the template. Defaults to the title of schema.openAPIV3Schema, or the kind if it has none.
+                type: string
+            type: object
+        required:
+          - resources
+          - schema
+        type: object
+      status:
+        description: TemplateDefinitionStatus defines the observed state of a TemplateDefinition.
+        type: object
+    type: object
+served: true
+storage: true
+subresources:
+  status: {}

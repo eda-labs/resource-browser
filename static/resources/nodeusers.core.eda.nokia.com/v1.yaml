@@ -8,7 +8,7 @@ additionalPrinterColumns:
 name: v1
 schema:
   openAPIV3Schema:
-    description: NodeUser is the Schemal for the nodeusers API
+    description: NodeUser is the Schema for the nodeusers API
     properties:
       apiVersion:
         description: |-
@@ -47,7 +47,7 @@ schema:
                     type: string
                   type: array
                 nodes:
-                  description: ' TopoNodes to deploy this user to.'
+                  description: TopoNodes to deploy this user to.
                   items:
                     type: string
                   type: array

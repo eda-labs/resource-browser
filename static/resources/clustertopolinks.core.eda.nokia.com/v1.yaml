@@ -33,7 +33,10 @@ schema:
         description: |-
           ClusterTopoLinkSpec defines the desired state of ClusterTopoLink.
           ClusterTopoLink represents a logical link between TopoNodes that may reside in different namespaces.
-          All members on one side of the link must be in the same namespace.
+          All members on one side of the link must be in the same namespace, and the local and remote
+          namespaces must differ (use a TopoLink within one namespace). These rules are enforced by the
+          schema validation below; the restriction to the base namespace is enforced by the ClusterTopoLink
+          intent (Execute), not by the schema.
         properties:
           links:
             description: Define the set of physical links making up this ClusterTopoLink.
@@ -41,21 +44,30 @@ schema:
               description: |-
                 ClusterTopoLinkMember represents a single physical link within a ClusterTopoLink.
                 All local endpoints across members must share the same namespace, and all remote endpoints must share the same namespace.
+                These rules are enforced by validation on ClusterTopoLinkSpec.
               properties:
                 local:
                   description: Local, or "A" endpoint of the link.
                   properties:
                     interface:
                       description: Normalized name of the interface/port, e.g. ethernet-1-1.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     interfaceResource:
                       description: Reference to an Interface.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     namespace:
                       description: Namespace of the referenced resource.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     node:
                       description: Reference to a TopoNode.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                   required:
                     - interfaceResource
@@ -67,15 +79,23 @@ schema:
                   properties:
                     interface:
                       description: Normalized name of the interface/port, e.g. ethernet-1-1.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     interfaceResource:
                       description: Reference to an Interface.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     namespace:
                       description: Namespace of the referenced resource.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                     node:
                       description: Reference to a TopoNode.
+                      maxLength: 253
+                      minLength: 1
                       type: string
                   required:
                     - interfaceResource
@@ -101,11 +121,19 @@ schema:
               required:
                 - local
               type: object
+            maxItems: 1024
             minItems: 1
             type: array
         required:
           - links
         type: object
+        x-kubernetes-validations:
+          - message: local and remote namespaces of a link must differ
+            rule: self.links.all(l, !has(l.remote) || !(l.local.namespace in [l.remote.namespace]))
+          - message: all local endpoints must share the same namespace
+            rule: self.links.all(l, l.local.namespace in [self.links[0].local.namespace])
+          - message: all remote endpoints must share the same namespace
+            rule: self.links.all(l, !has(l.remote) || !has(self.links[0].remote) || l.remote.namespace in [self.links[0].remote.namespace])
       status:
         description: ClusterTopoLinkStatus defines the observed state of ClusterTopoLink.
         properties:

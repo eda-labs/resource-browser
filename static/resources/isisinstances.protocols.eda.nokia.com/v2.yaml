@@ -31,6 +31,9 @@ schema:
         description: ISISInstanceSpec defines the desired state of ISISInstance
         properties:
           addressFamilies:
+            default:
+              - IPv4
+              - IPv6
             description: Address families to enable. Uses a single-topology (native) configuration mode.
             items:
               enum:

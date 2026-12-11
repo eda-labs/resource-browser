@@ -29,6 +29,19 @@ schema:
           commonLanguageEquipmentIdentifier:
             description: The CLEI code of this component
             type: string
+          enabled:
+            description: |-
+              The administrative status of this Component.
+              singlelinegroup="EnabledOperational"
+            type: boolean
+          health:
+            description: Indicates the health score of the component.
+            format: int64
+            maximum: 100
+            type: integer
+          healthScoreReason:
+            description: Indicates the reason for the health score.
+            type: string
           lastBooted:
             description: The date and time this component last booted
             type: string

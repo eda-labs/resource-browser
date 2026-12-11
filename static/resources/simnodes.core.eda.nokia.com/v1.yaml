@@ -186,7 +186,7 @@ schema:
                   description: ConfigMap containing a license for this satellite node.
                   type: string
                 macAddress:
-                  description: ' MAC Address of the satellite node.'
+                  description: MAC Address of the satellite node.
                   type: string
                 operatingSystem:
                   description: Operating system for this satellite node.
@@ -288,6 +288,9 @@ schema:
                 - type
               type: object
             type: array
+          serialNumber:
+            description: Serial number for this SimNode.
+            type: string
           serialNumberPath:
             description: JSPath to use for retrieving the serial number string from nodes matching this NodeProfile
             type: string

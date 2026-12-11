@@ -66,9 +66,7 @@ schema:
                     description: Enables CRC monitoring on the interface.
                     type: boolean
                   signalDegrade:
-                    description: |-
-                      Signal degrade threshold configuration.
-                      eda:ui:title="Signal Degrade"
+                    description: Signal degrade threshold configuration.
                     properties:
                       exponent:
                         description: Threshold exponent for the signal degrade condition.
@@ -87,9 +85,7 @@ schema:
                       - multiplier
                     type: object
                   signalFailure:
-                    description: |-
-                      Signal failure threshold configuration.
-                      eda:ui:title="Signal Failure"
+                    description: Signal failure threshold configuration.
                     properties:
                       exponent:
                         description: Threshold exponent for the signal failure condition.
@@ -141,6 +137,10 @@ schema:
                   - None
                   - Facility
                   - Terminal
+                type: string
+              macAddress:
+                description: MAC address applied to the port for type Interface, or to the LAG interface (not its members) for type LAG. Required on IXR-H5 and IXR-H6 when this interface's Ethernet Segment has Layer-3 neighbor synchronization.
+                pattern: ^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$
                 type: string
               reloadDelayTimerSeconds:
                 description: After the system boots, the reload-delay timer in seconds keeps an interface shut down with the laser off for a configured amount of time until connectivity with the rest of network is established.
@@ -284,6 +284,10 @@ schema:
                     default: auto
                     description: 10 byte Ethernet Segment Identifier, if not set a type 0 ESI is generated. [default=auto]
                     type: string
+                  l3NeighborSync:
+                    default: false
+                    description: Enable EVPN ARP/ND synchronization for routed subinterfaces on this Ethernet Segment.
+                    type: boolean
                   mode:
                     default: AllActive
                     description: '"AllActive": All interfaces are active. "SingleActive": In a single active MH LAG, the active and standby function is handled at the sub-interface layer within a network-instance.  That is, the physical interfaces within the same LAG all remain operationally up, however each sub-interface associated with a network-instance has its operational state up or down based on whether it is selected to be the active or standby sub-interface. "PortActive": When port active MH LAG is enabled, the active and standby function is handled at the interface level.'
@@ -333,7 +337,7 @@ schema:
             type: object
           lldp:
             default: true
-            description: Enable or disable LLDP on the members of the interface.
+            description: Enable or disable Link Layer Discovery Protocol (LLDP) on the members of the interface.
             type: boolean
           members:
             description: List of members on which to apply properties, for single interface this would be a list of 1.
@@ -374,7 +378,7 @@ schema:
               - node
             x-kubernetes-list-type: map
           mode:
-            description: Set interface mode for platforms that support explicit configuration of access or network mode. [SROS only]
+            description: Set interface mode for platforms that support explicit configuration of access, network or hybrid mode. [SROS only]
             enum:
               - Access
               - Network

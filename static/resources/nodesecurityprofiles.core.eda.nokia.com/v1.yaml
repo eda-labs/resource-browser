@@ -32,7 +32,7 @@ schema:
               type: string
             type: array
           nodes:
-            description: ' TopoNodes to apply this security profile to.'
+            description: TopoNodes to apply this security profile to.
             items:
               type: string
             type: array
@@ -113,6 +113,12 @@ schema:
                     description: State represents the state or province where the organization is located.
                     type: string
                 type: object
+              issuerCASecret:
+                description: |-
+                  Name of the Kubernetes Secret in eda-system containing the Vault PKI root CA PEM
+                  under the "ca.crt" key. Required when issuerRef points to a Vault issuer;
+                  ignored for CA issuers.
+                type: string
               issuerRef:
                 description: Reference to a CertManager issuer that must be used to sign nodes certificates.
                 type: string

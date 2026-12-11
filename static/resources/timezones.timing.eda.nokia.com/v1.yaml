@@ -535,6 +535,18 @@ schema:
         type: object
       status:
         description: TimezoneStatus defines the observed state of TimeZone
+        properties:
+          nodes:
+            description: List of nodes this TimeZone has been deployed on.
+            items:
+              type: string
+            type: array
+          place:
+            description: Normalized IANA place of the applied time zone. For example, Los_Angeles.
+            type: string
+          region:
+            description: Normalized geographical region of the applied time zone. For example, America.
+            type: string
         type: object
     type: object
 served: true

@@ -5,13 +5,18 @@ additionalPrinterColumns:
   - jsonPath: .status.loadedKeyCount
     name: Keys
     type: integer
+  - jsonPath: .status.loadedCertificateCount
+    name: Certs
+    type: integer
   - jsonPath: .metadata.creationTimestamp
     name: Age
     type: date
 name: v1
 schema:
   openAPIV3Schema:
-    description: SigningKey holds trusted public keys used to verify app image signatures at install time.
+    description: |-
+      SigningKey holds trusted public keys and certificate authorities used to
+      verify app image signatures at install time.
     properties:
       apiVersion:
         description: |-
@@ -31,10 +36,49 @@ schema:
       metadata:
         type: object
       spec:
-        description: SigningKeySpec defines the desired state of a SigningKey.
+        description: |-
+          SigningKeySpec defines the desired state of a SigningKey.
+          At least one of publicKeys or certificateAuthorities must be set.
         properties:
+          certificateAuthorities:
+            description: |-
+              CertificateAuthorities are trusted X.509 certificates, the only trust used
+              for bundles that carry a certificate. Install accepts the bundled leaf if it
+              is one of them or chains to one of them. The bundled chain is evidence, not
+              trust.
+            items:
+              description: |-
+                CertificateAuthorityEntry is one source of trusted X.509 certificates: either
+                inline PEM or a reference to a ConfigMap. Each certificate may be a root CA,
+                an intermediate (trusted as an anchor), or a signing leaf (pinned as-is).
+              properties:
+                certificate:
+                  description: Certificate holds one or more PEM-encoded X.509 certificates.
+                  minLength: 1
+                  type: string
+                title:
+                  description: Title optionally identifies this CA for status messages and debugging.
+                  type: string
+                trustBundleRef:
+                  description: |-
+                    TrustBundleRef names a ConfigMap in the SigningKey namespace whose key
+                    trust-bundle.pem holds one or more PEM certificates, typically populated by
+                    a trust-manager Bundle. Must not be eda-external-trust-bundle,
+                    which carries public roots.
+                  minLength: 1
+                  type: string
+              type: object
+              x-kubernetes-validations:
+                - message: exactly one of certificate or trustBundleRef must be set
+                  rule: has(self.certificate) != has(self.trustBundleRef)
+                - message: trustBundleRef must not be eda-external-trust-bundle
+                  rule: '!has(self.trustBundleRef) || self.trustBundleRef != ''eda-external-trust-bundle'''
+            type: array
           publicKeys:
-            description: PublicKeys is the non-empty list of trusted cosign-compatible public keys.
+            description: |-
+              PublicKeys are trusted public keys (PKIX PEM) for key-signed bundles.
+              Install matches the bundle's public key hint to these entries. They are
+              not used for bundles that carry a certificate.
             items:
               description: PublicKeyEntry is one trusted public key in PKIX PEM form.
               properties:
@@ -48,11 +92,11 @@ schema:
               required:
                 - key
               type: object
-            minItems: 1
             type: array
-        required:
-          - publicKeys
         type: object
+        x-kubernetes-validations:
+          - message: no publicKeys or certificateAuthorities found in spec
+            rule: (has(self.publicKeys) && size(self.publicKeys) > 0) || (has(self.certificateAuthorities) && size(self.certificateAuthorities) > 0)
       status:
         description: SigningKeyStatus defines the observed state of a SigningKey.
         properties:
@@ -60,18 +104,28 @@ schema:
             description: Error describes the last validation failure (e.g. which publicKeys entry failed to parse).
             type: string
           lastRefreshTime:
-            description: LastRefreshTime is the last time the controller validated spec.publicKeys.
+            description: LastRefreshTime is the last time the controller validated spec entries.
             format: date-time
             type: string
           loaded:
             default: false
-            description: Loaded is true when every entry in spec.publicKeys parsed successfully as a public key.
+            description: |-
+              Loaded is true when every spec entry parsed (public keys and CAs) and at
+              least one trust entry is present. Expired CAs still count as loaded.
             type: boolean
+          loadedCertificateCount:
+            description: |-
+              LoadedCertificateCount is the number of trusted certificates on the last
+              reconcile, counting inline entries and referenced trust bundles.
+            format: int64
+            type: integer
           loadedKeyCount:
             description: LoadedKeyCount is the number of successfully parsed public keys on the last reconcile.
             format: int64
             type: integer
         type: object
+    required:
+      - spec
     type: object
 served: true
 storage: true

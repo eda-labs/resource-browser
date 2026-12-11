@@ -2,6 +2,12 @@ additionalPrinterColumns:
   - jsonPath: .status.tlsStatus.nodeSecurityProfile
     name: NodeSecurityProfile
     type: string
+  - jsonPath: .spec.platform
+    name: Platform
+    type: string
+  - jsonPath: .spec.operatingSystem
+    name: OS
+    type: string
   - jsonPath: .status.bootstrapStatus
     name: Status
     type: string
@@ -49,7 +55,7 @@ schema:
                 description: Assigned address in DHCP4 reply
                 type: string
               options:
-                description: DHCP4 Options
+                description: DHCP4 options
                 items:
                   properties:
                     option:
@@ -257,7 +263,7 @@ schema:
                 description: Assigned address in DHCP6 reply
                 type: string
               options:
-                description: DHCP6 Options
+                description: DHCP6 options
                 items:
                   properties:
                     option:
@@ -282,7 +288,7 @@ schema:
               - options
             type: object
           macAddress:
-            description: ' MAC address of the TopoNode'
+            description: MAC address of the TopoNode
             type: string
           operatingSystem:
             description: The OS matching this NodeProfile
@@ -327,7 +333,7 @@ schema:
         description: TargetNodeStatus defines the observed state of TargetNode
         properties:
           bootstrapStatus:
-            description: Bootstrap status of the Target
+            description: Bootstrap status of the target
             enum:
               - Init
               - CertInstall
@@ -340,22 +346,22 @@ schema:
             description: Human-readable message indicating details about the bootstrapStatus's Failed state
             type: string
           dhcpStatus:
-            description: DHCP status of the Target
+            description: DHCP status of the target
             enum:
               - Offered
               - Acknowledged
             type: string
           tlsStatus:
-            description: TLS status of the Target
+            description: TLS status of the target
             properties:
               certSecretName:
                 description: Name of the CA certificate secret from the issuerRef
                 type: string
               nodeSecurityProfile:
-                description: NodeSecurity Profile Used
+                description: NodeSecurityProfile used
                 type: string
               tls:
-                description: NodeSecurity Profile Used
+                description: TLS configuration
                 properties:
                   csrParams:
                     description: A set of certificate signing request parameters used when asking for a CSR from the toponode.
@@ -431,6 +437,12 @@ schema:
                         description: State represents the state or province where the organization is located.
                         type: string
                     type: object
+                  issuerCASecret:
+                    description: |-
+                      Name of the Kubernetes Secret in eda-system containing the Vault PKI root CA PEM
+                      under the "ca.crt" key. Required when issuerRef points to a Vault issuer;
+                      ignored for CA issuers.
+                    type: string
                   issuerRef:
                     description: Reference to a CertManager issuer that must be used to sign nodes certificates.
                     type: string

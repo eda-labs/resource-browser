@@ -107,6 +107,9 @@ schema:
                 format: int64
                 minimum: 0
                 type: integer
+              remoteBGPGroup:
+                description: Reference to a DefaultBgpGroup for the remote endpoint. If not specified, the BGP Group is used on both ends.
+                type: string
               remoteInterfaceAS:
                 description: The Autonomous System to configure on the Remote Interface.
                 format: int64

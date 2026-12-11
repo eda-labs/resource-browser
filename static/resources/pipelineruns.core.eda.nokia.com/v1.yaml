@@ -28,6 +28,91 @@ schema:
           inputs:
             description: Inputs contains the raw JSON of resolved inputs for a reusable sub pipeline.
             x-kubernetes-preserve-unknown-fields: true
+          resolvedJobGraph:
+            description: The immutable resolved job topology for this execution.
+            properties:
+              jobs:
+                items:
+                  properties:
+                    allowFailure:
+                      type: boolean
+                    compareWith:
+                      type: string
+                    jobID:
+                      type: string
+                    jobType:
+                      enum:
+                        - Pod
+                        - Workflow
+                        - Pipeline
+                        - Transaction
+                        - Commit
+                        - Revert
+                      type: string
+                    needs:
+                      items:
+                        type: string
+                      type: array
+                      x-kubernetes-list-type: set
+                    phase:
+                      enum:
+                        - PreCommit
+                        - PostCommit
+                        - RollbackBeforeShared
+                        - RollbackShared
+                        - RollbackAfterShared
+                      type: string
+                    pipelineDefinition:
+                      description: A reference to a resource, identified by group, version, kind, namespace and name.
+                      properties:
+                        group:
+                          type: string
+                        kind:
+                          type: string
+                        name:
+                          type: string
+                        namespace:
+                          type: string
+                        version:
+                          type: string
+                      type: object
+                    revertTargets:
+                      description: Ordered forward job names selected by this rollback job.
+                      items:
+                        type: string
+                      type: array
+                    workflow:
+                      description: Identifies a resource type by group, version and kind.
+                      properties:
+                        group:
+                          minLength: 1
+                          type: string
+                        kind:
+                          minLength: 1
+                          type: string
+                        version:
+                          minLength: 1
+                          type: string
+                      required:
+                        - group
+                        - kind
+                        - version
+                      type: object
+                  required:
+                    - jobID
+                    - jobType
+                    - needs
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                  - jobID
+                x-kubernetes-list-type: map
+              phased:
+                type: boolean
+            required:
+              - jobs
+              - phased
+            type: object
         type: object
       status:
         description: |-
@@ -43,9 +128,22 @@ schema:
               - Success
               - Failure
               - Skipped
+              - Cancelled
             type: string
           duration:
             description: Elapsed time since the pipeline execution started, formatted as a duration string such as "2m47s".
+            type: string
+          forwardOutcome:
+            description: PipelineState represents the phase of pipeline execution
+            enum:
+              - Pending
+              - Running
+              - Succeeded
+              - Failed
+              - Aborted
+              - Error
+              - Cancelling
+              - Cancelled
             type: string
           jobs:
             description: The status of each job in the pipeline.
@@ -79,6 +177,10 @@ schema:
                     - Success
                     - Failure
                     - Skipped
+                    - Cancelled
+                  type: string
+                detail:
+                  description: Additional terminal detail, including a successful no-work revert.
                   type: string
                 duration:
                   description: Elapsed time since the job started, formatted as a duration string such as "2m47s".
@@ -93,11 +195,13 @@ schema:
                   description: The identifier of the job within the pipeline.
                   type: string
                 jobType:
-                  description: 'The kind of job: a pod, a Flow Engine workflow, or a nested pipeline.'
+                  description: 'The kind of job: a pod, a workflow, a nested pipeline, or a transaction.'
                   enum:
                     - Pod
                     - Workflow
                     - Pipeline
+                    - Transaction
+                    - Revert
                   type: string
                 outcome:
                   description: The raw result of the job, before allowFailure masking.
@@ -105,12 +209,16 @@ schema:
                     - Success
                     - Failure
                     - Skipped
+                    - Cancelled
                   type: string
                 phase:
                   description: The pipeline phase (pre-commit, post-commit) this job belongs to.
                   enum:
                     - PreCommit
                     - PostCommit
+                    - RollbackBeforeShared
+                    - RollbackShared
+                    - RollbackAfterShared
                   type: string
                 startTime:
                   description: When the job started.
@@ -123,6 +231,7 @@ schema:
                     - Succeeded
                     - Failed
                     - Skipped
+                    - Cancelled
                   type: string
                 steps:
                   description: The status of each step executed by the job.
@@ -135,6 +244,7 @@ schema:
                           - Success
                           - Failure
                           - Skipped
+                          - Cancelled
                         type: string
                       id:
                         description: The identifier of the step within the job.
@@ -148,9 +258,25 @@ schema:
                           - Success
                           - Failure
                           - Skipped
+                          - Cancelled
                         type: string
                     type: object
                   type: array
+                transactionRef:
+                  description: The transaction accepted for this job, if any.
+                  properties:
+                    observationReason:
+                      type: string
+                    runningPhase:
+                      type: string
+                    state:
+                      type: string
+                    transactionID:
+                      format: int64
+                      type: integer
+                  required:
+                    - transactionID
+                  type: object
                 workflowRef:
                   description: The Flow Engine workflow dispatched by this job, if jobType is workflow.
                   properties:
@@ -207,6 +333,9 @@ schema:
                   enum:
                     - PreCommit
                     - PostCommit
+                    - RollbackBeforeShared
+                    - RollbackShared
+                    - RollbackAfterShared
                   type: string
                 state:
                   description: The state of this phase's execution.
@@ -241,6 +370,322 @@ schema:
           pipelineName:
             description: The name of the PipelineDefinition this run was created from.
             type: string
+          rollbackStatus:
+            description: PipelineRunRollbackStatus records rollback status for an individual PipelineRun.
+            properties:
+              duration:
+                description: Elapsed rollback execution time.
+                type: string
+              graph:
+                properties:
+                  jobs:
+                    items:
+                      properties:
+                        allowFailure:
+                          type: boolean
+                        compareWith:
+                          type: string
+                        jobID:
+                          type: string
+                        jobType:
+                          enum:
+                            - Pod
+                            - Workflow
+                            - Pipeline
+                            - Transaction
+                            - Commit
+                            - Revert
+                          type: string
+                        needs:
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        phase:
+                          enum:
+                            - PreCommit
+                            - PostCommit
+                            - RollbackBeforeShared
+                            - RollbackShared
+                            - RollbackAfterShared
+                          type: string
+                        pipelineDefinition:
+                          description: A reference to a resource, identified by group, version, kind, namespace and name.
+                          properties:
+                            group:
+                              type: string
+                            kind:
+                              type: string
+                            name:
+                              type: string
+                            namespace:
+                              type: string
+                            version:
+                              type: string
+                          type: object
+                        revertTargets:
+                          description: Ordered forward job names selected by this rollback job.
+                          items:
+                            type: string
+                          type: array
+                        workflow:
+                          description: Identifies a resource type by group, version and kind.
+                          properties:
+                            group:
+                              minLength: 1
+                              type: string
+                            kind:
+                              minLength: 1
+                              type: string
+                            version:
+                              minLength: 1
+                              type: string
+                          required:
+                            - group
+                            - kind
+                            - version
+                          type: object
+                      required:
+                        - jobID
+                        - jobType
+                        - needs
+                      type: object
+                    type: array
+                    x-kubernetes-list-map-keys:
+                      - jobID
+                    x-kubernetes-list-type: map
+                  phased:
+                    type: boolean
+                required:
+                  - jobs
+                  - phased
+                type: object
+              jobs:
+                items:
+                  description: JobStatus is the published runtime status of a single job.
+                  properties:
+                    allowFailure:
+                      description: Whether a failure of this job is masked from the pipeline's overall result.
+                      type: boolean
+                    childPipelineRef:
+                      description: The child pipeline execution dispatched by this job, if jobType is pipeline.
+                      properties:
+                        group:
+                          type: string
+                        kind:
+                          type: string
+                        name:
+                          type: string
+                        namespace:
+                          type: string
+                        pipelineID:
+                          description: The runtime identifier of the pipeline execution.
+                          format: int64
+                          type: integer
+                        version:
+                          type: string
+                      type: object
+                    conclusion:
+                      description: The result of the job after allowFailure masking is applied.
+                      enum:
+                        - Success
+                        - Failure
+                        - Skipped
+                        - Cancelled
+                      type: string
+                    detail:
+                      description: Additional terminal detail, including a successful no-work revert.
+                      type: string
+                    duration:
+                      description: Elapsed time since the job started, formatted as a duration string such as "2m47s".
+                      type: string
+                    error:
+                      description: The error message when the job fails.
+                      type: string
+                    failureType:
+                      description: 'Classifies a failed job by whether it produced its own verdict: "Verdict" | "NoVerdict".'
+                      type: string
+                    jobID:
+                      description: The identifier of the job within the pipeline.
+                      type: string
+                    jobType:
+                      description: 'The kind of job: a pod, a workflow, a nested pipeline, or a transaction.'
+                      enum:
+                        - Pod
+                        - Workflow
+                        - Pipeline
+                        - Transaction
+                        - Revert
+                      type: string
+                    outcome:
+                      description: The raw result of the job, before allowFailure masking.
+                      enum:
+                        - Success
+                        - Failure
+                        - Skipped
+                        - Cancelled
+                      type: string
+                    phase:
+                      description: The pipeline phase (pre-commit, post-commit) this job belongs to.
+                      enum:
+                        - PreCommit
+                        - PostCommit
+                        - RollbackBeforeShared
+                        - RollbackShared
+                        - RollbackAfterShared
+                      type: string
+                    startTime:
+                      description: When the job started.
+                      type: string
+                    state:
+                      description: The current state of the job execution.
+                      enum:
+                        - Pending
+                        - Running
+                        - Succeeded
+                        - Failed
+                        - Skipped
+                        - Cancelled
+                      type: string
+                    steps:
+                      description: The status of each step executed by the job.
+                      items:
+                        description: StepStatus is the published runtime status of a single step.
+                        properties:
+                          conclusion:
+                            description: The result of the step, after the job's allowFailure masking is applied.
+                            enum:
+                              - Success
+                              - Failure
+                              - Skipped
+                              - Cancelled
+                            type: string
+                          id:
+                            description: The identifier of the step within the job.
+                            type: string
+                          name:
+                            description: The name of the step.
+                            type: string
+                          outcome:
+                            description: The raw result of the step, before allowFailure masking.
+                            enum:
+                              - Success
+                              - Failure
+                              - Skipped
+                              - Cancelled
+                            type: string
+                        type: object
+                      type: array
+                    transactionRef:
+                      description: The transaction accepted for this job, if any.
+                      properties:
+                        observationReason:
+                          type: string
+                        runningPhase:
+                          type: string
+                        state:
+                          type: string
+                        transactionID:
+                          format: int64
+                          type: integer
+                      required:
+                        - transactionID
+                      type: object
+                    workflowRef:
+                      description: The Flow Engine workflow dispatched by this job, if jobType is workflow.
+                      properties:
+                        group:
+                          type: string
+                        kind:
+                          type: string
+                        name:
+                          type: string
+                        namespace:
+                          type: string
+                        version:
+                          type: string
+                        workflowID:
+                          description: The runtime ID of the dispatched workflow.
+                          format: int64
+                          type: integer
+                      type: object
+                  required:
+                    - jobID
+                    - state
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                  - jobID
+                x-kubernetes-list-type: map
+              mode:
+                description: configured rollback mode for this run
+                enum:
+                  - automatic
+                  - custom
+                  - none
+                type: string
+              phase:
+                enum:
+                  - PreCommit
+                  - PostCommit
+                  - RollbackBeforeShared
+                  - RollbackShared
+                  - RollbackAfterShared
+                type: string
+              reason:
+                type: string
+              startedAt:
+                format: date-time
+                type: string
+              state:
+                type: string
+              targets:
+                items:
+                  description: RollbackTargetStatus records recovery without changing the original forward outcome.
+                  properties:
+                    forwardSide:
+                      enum:
+                        - PreCommit
+                        - PostCommit
+                        - RollbackBeforeShared
+                        - RollbackShared
+                        - RollbackAfterShared
+                      type: string
+                    jobID:
+                      type: string
+                    pipelineID:
+                      format: int64
+                      type: integer
+                    reason:
+                      type: string
+                    revertTransactionID:
+                      format: int64
+                      type: integer
+                    rootPipelineID:
+                      format: int64
+                      type: integer
+                    state:
+                      type: string
+                    transactionID:
+                      format: int64
+                      type: integer
+                    unresolved:
+                      type: boolean
+                  required:
+                    - pipelineID
+                    - rootPipelineID
+                    - state
+                    - transactionID
+                  type: object
+                type: array
+              timeout:
+                description: Effective rollback budget, including the default when omitted from the definition.
+                type: string
+            required:
+              - graph
+              - mode
+              - state
+            type: object
           rootRef:
             description: The root pipeline execution in this pipeline's ancestry chain.
             properties:
@@ -271,6 +716,8 @@ schema:
               - Failed
               - Aborted
               - Error
+              - Cancelling
+              - Cancelled
             type: string
           triggerRef:
             description: The transaction-pipeline-runner trigger that started this pipeline execution.

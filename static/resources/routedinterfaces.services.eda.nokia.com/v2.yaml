@@ -1,5 +1,5 @@
 additionalPrinterColumns:
-  - jsonPath: .spec.ipMtu
+  - jsonPath: .spec.ipMTU
     name: MTU
     type: string
   - jsonPath: .status.operationalState
@@ -93,7 +93,10 @@ schema:
                 type: array
                 x-kubernetes-list-type: set
               qosPolicies:
-                description: List of QoS Egress policy references to use at egress.
+                description: |-
+                  List of QoS Egress policy references to use at egress.
+                  Users are advised to configure QoS policies with only rewrite, classifier, or
+                  policer-related settings that apply to the sub-interface.
                 items:
                   type: string
                 type: array
@@ -152,7 +155,10 @@ schema:
                 type: array
                 x-kubernetes-list-type: set
               qosPolicies:
-                description: List of QoS Ingress policy references to use at ingress.
+                description: |-
+                  List of QoS Ingress policy references to use at ingress.
+                  Users are advised to configure QoS policies with only rewrite, classifier, or
+                  policer-related settings that apply to the sub-interface.
                 items:
                   type: string
                 type: array
@@ -366,6 +372,327 @@ schema:
             default: vlan-pool
             description: Reference to a VLAN pool to use for allocations.
             type: string
+          vrrp:
+            description: VRRPv2 (IPv4) and/or VRRPv3 (IPv4/IPv6) virtual routers on this interface.
+            properties:
+              v2:
+                description: VRRPv2 instances. IPv4 only.
+                properties:
+                  ipv4:
+                    description: IPv4 VRRPv2 instances, keyed by virtual router ID.
+                    items:
+                      description: |-
+                        RoutedInterfaceVRRPInstance is a VRRP virtual router on a RoutedInterface. The interface is on one node,
+                        so priority and owner are set on the instance.
+                      properties:
+                        advertisementIntervalMs:
+                          default: 1000
+                          description: Interval between VRRP advertisements, in milliseconds. VRRPv2 uses whole seconds, the values will be rounded up if necessary.
+                          format: int64
+                          maximum: 255000
+                          minimum: 100
+                          type: integer
+                        enabled:
+                          default: true
+                          description: Administrative state of the VRRP instance.
+                          type: boolean
+                        initDelaySeconds:
+                          description: Initialization delay after reboot before preempting an existing master.
+                          format: int64
+                          maximum: 65535
+                          minimum: 0
+                          type: integer
+                        owner:
+                          description: 'This router owns the virtual IP addresses (RFC owner): a virtual address equals its interface address, and it runs priority 255.'
+                          type: boolean
+                        pingReply:
+                          description: Non-owner master replies to traffic destined to the virtual IP.
+                          type: boolean
+                        policyID:
+                          description: ID of an SROS VRRP policy that must already exist on the node; EDA does not create it. [SROS only]
+                          format: int64
+                          maximum: 9999
+                          minimum: 1
+                          type: integer
+                        preempt:
+                          default: true
+                          description: Allow a higher-priority router to take over from the current master. An owner always preempts.
+                          type: boolean
+                        preemptDelaySeconds:
+                          description: Delay before preempting an existing master. Requires preempt. [SRL only]
+                          format: int64
+                          maximum: 3600
+                          minimum: 0
+                          type: integer
+                        priority:
+                          default: 100
+                          description: VRRP priority. Higher values are preferred. An owner always runs priority 255; only the default is accepted with owner.
+                          format: int64
+                          maximum: 254
+                          minimum: 1
+                          type: integer
+                        trackedInterfaces:
+                          description: Interfaces whose oper-down state decrements this instance's operational priority. [SRL only]
+                          items:
+                            description: |-
+                              VRRPTrackedInterface is an SRL interface-tracking entry. When the interface is oper-down,
+                              operational priority is reduced by priorityDecrement.
+                            properties:
+                              interface:
+                                description: Reference to an Interface to track (resolved to the node-local port or LAG).
+                                type: string
+                              priorityDecrement:
+                                description: Amount subtracted from operational priority when this interface is down.
+                                format: int64
+                                maximum: 254
+                                minimum: 1
+                                type: integer
+                            required:
+                              - interface
+                            type: object
+                          maxItems: 32
+                          type: array
+                          x-kubernetes-list-map-keys:
+                            - interface
+                          x-kubernetes-list-type: map
+                        virtualAddresses:
+                          description: Virtual IP addresses of this virtual router.
+                          items:
+                            type: string
+                          maxItems: 16
+                          minItems: 1
+                          type: array
+                          x-kubernetes-list-type: set
+                        virtualRouterID:
+                          description: Virtual router ID.
+                          format: int64
+                          maximum: 255
+                          minimum: 1
+                          type: integer
+                      required:
+                        - virtualAddresses
+                        - virtualRouterID
+                      type: object
+                      x-kubernetes-validations:
+                        - message: preemptDelaySeconds requires preempt
+                          rule: '!has(self.preemptDelaySeconds) || !has(self.preempt) || self.preempt'
+                    maxItems: 4
+                    type: array
+                    x-kubernetes-list-map-keys:
+                      - virtualRouterID
+                    x-kubernetes-list-type: map
+                type: object
+              v3:
+                description: VRRPv3 instances. IPv4 and IPv6.
+                properties:
+                  ipv4:
+                    description: IPv4 VRRPv3 instances, keyed by virtual router ID.
+                    items:
+                      description: |-
+                        RoutedInterfaceVRRPInstance is a VRRP virtual router on a RoutedInterface. The interface is on one node,
+                        so priority and owner are set on the instance.
+                      properties:
+                        advertisementIntervalMs:
+                          default: 1000
+                          description: Interval between VRRP advertisements, in milliseconds. VRRPv2 uses whole seconds, the values will be rounded up if necessary.
+                          format: int64
+                          maximum: 255000
+                          minimum: 100
+                          type: integer
+                        enabled:
+                          default: true
+                          description: Administrative state of the VRRP instance.
+                          type: boolean
+                        initDelaySeconds:
+                          description: Initialization delay after reboot before preempting an existing master.
+                          format: int64
+                          maximum: 65535
+                          minimum: 0
+                          type: integer
+                        owner:
+                          description: 'This router owns the virtual IP addresses (RFC owner): a virtual address equals its interface address, and it runs priority 255.'
+                          type: boolean
+                        pingReply:
+                          description: Non-owner master replies to traffic destined to the virtual IP.
+                          type: boolean
+                        policyID:
+                          description: ID of an SROS VRRP policy that must already exist on the node; EDA does not create it. [SROS only]
+                          format: int64
+                          maximum: 9999
+                          minimum: 1
+                          type: integer
+                        preempt:
+                          default: true
+                          description: Allow a higher-priority router to take over from the current master. An owner always preempts.
+                          type: boolean
+                        preemptDelaySeconds:
+                          description: Delay before preempting an existing master. Requires preempt. [SRL only]
+                          format: int64
+                          maximum: 3600
+                          minimum: 0
+                          type: integer
+                        priority:
+                          default: 100
+                          description: VRRP priority. Higher values are preferred. An owner always runs priority 255; only the default is accepted with owner.
+                          format: int64
+                          maximum: 254
+                          minimum: 1
+                          type: integer
+                        trackedInterfaces:
+                          description: Interfaces whose oper-down state decrements this instance's operational priority. [SRL only]
+                          items:
+                            description: |-
+                              VRRPTrackedInterface is an SRL interface-tracking entry. When the interface is oper-down,
+                              operational priority is reduced by priorityDecrement.
+                            properties:
+                              interface:
+                                description: Reference to an Interface to track (resolved to the node-local port or LAG).
+                                type: string
+                              priorityDecrement:
+                                description: Amount subtracted from operational priority when this interface is down.
+                                format: int64
+                                maximum: 254
+                                minimum: 1
+                                type: integer
+                            required:
+                              - interface
+                            type: object
+                          maxItems: 32
+                          type: array
+                          x-kubernetes-list-map-keys:
+                            - interface
+                          x-kubernetes-list-type: map
+                        virtualAddresses:
+                          description: Virtual IP addresses of this virtual router.
+                          items:
+                            type: string
+                          maxItems: 16
+                          minItems: 1
+                          type: array
+                          x-kubernetes-list-type: set
+                        virtualRouterID:
+                          description: Virtual router ID.
+                          format: int64
+                          maximum: 255
+                          minimum: 1
+                          type: integer
+                      required:
+                        - virtualAddresses
+                        - virtualRouterID
+                      type: object
+                      x-kubernetes-validations:
+                        - message: preemptDelaySeconds requires preempt
+                          rule: '!has(self.preemptDelaySeconds) || !has(self.preempt) || self.preempt'
+                    maxItems: 4
+                    type: array
+                    x-kubernetes-list-map-keys:
+                      - virtualRouterID
+                    x-kubernetes-list-type: map
+                  ipv6:
+                    description: IPv6 VRRPv3 instances, keyed by virtual router ID. Virtual addresses may include the VRRP-derived link-local (fe80::) address.
+                    items:
+                      description: |-
+                        RoutedInterfaceVRRPInstance is a VRRP virtual router on a RoutedInterface. The interface is on one node,
+                        so priority and owner are set on the instance.
+                      properties:
+                        advertisementIntervalMs:
+                          default: 1000
+                          description: Interval between VRRP advertisements, in milliseconds. VRRPv2 uses whole seconds, the values will be rounded up if necessary.
+                          format: int64
+                          maximum: 255000
+                          minimum: 100
+                          type: integer
+                        enabled:
+                          default: true
+                          description: Administrative state of the VRRP instance.
+                          type: boolean
+                        initDelaySeconds:
+                          description: Initialization delay after reboot before preempting an existing master.
+                          format: int64
+                          maximum: 65535
+                          minimum: 0
+                          type: integer
+                        owner:
+                          description: 'This router owns the virtual IP addresses (RFC owner): a virtual address equals its interface address, and it runs priority 255.'
+                          type: boolean
+                        pingReply:
+                          description: Non-owner master replies to traffic destined to the virtual IP.
+                          type: boolean
+                        policyID:
+                          description: ID of an SROS VRRP policy that must already exist on the node; EDA does not create it. [SROS only]
+                          format: int64
+                          maximum: 9999
+                          minimum: 1
+                          type: integer
+                        preempt:
+                          default: true
+                          description: Allow a higher-priority router to take over from the current master. An owner always preempts.
+                          type: boolean
+                        preemptDelaySeconds:
+                          description: Delay before preempting an existing master. Requires preempt. [SRL only]
+                          format: int64
+                          maximum: 3600
+                          minimum: 0
+                          type: integer
+                        priority:
+                          default: 100
+                          description: VRRP priority. Higher values are preferred. An owner always runs priority 255; only the default is accepted with owner.
+                          format: int64
+                          maximum: 254
+                          minimum: 1
+                          type: integer
+                        trackedInterfaces:
+                          description: Interfaces whose oper-down state decrements this instance's operational priority. [SRL only]
+                          items:
+                            description: |-
+                              VRRPTrackedInterface is an SRL interface-tracking entry. When the interface is oper-down,
+                              operational priority is reduced by priorityDecrement.
+                            properties:
+                              interface:
+                                description: Reference to an Interface to track (resolved to the node-local port or LAG).
+                                type: string
+                              priorityDecrement:
+                                description: Amount subtracted from operational priority when this interface is down.
+                                format: int64
+                                maximum: 254
+                                minimum: 1
+                                type: integer
+                            required:
+                              - interface
+                            type: object
+                          maxItems: 32
+                          type: array
+                          x-kubernetes-list-map-keys:
+                            - interface
+                          x-kubernetes-list-type: map
+                        virtualAddresses:
+                          description: Virtual IP addresses of this virtual router.
+                          items:
+                            type: string
+                          maxItems: 16
+                          minItems: 1
+                          type: array
+                          x-kubernetes-list-type: set
+                        virtualRouterID:
+                          description: Virtual router ID.
+                          format: int64
+                          maximum: 255
+                          minimum: 1
+                          type: integer
+                      required:
+                        - virtualAddresses
+                        - virtualRouterID
+                      type: object
+                      x-kubernetes-validations:
+                        - message: preemptDelaySeconds requires preempt
+                          rule: '!has(self.preemptDelaySeconds) || !has(self.preempt) || self.preempt'
+                    maxItems: 4
+                    type: array
+                    x-kubernetes-list-map-keys:
+                      - virtualRouterID
+                    x-kubernetes-list-type: map
+                type: object
+            type: object
         required:
           - interface
           - router

@@ -146,6 +146,13 @@ schema:
                             - nodeName
                           type: object
                         type: array
+                      scopeKind:
+                        description: 'ScopeKind identifies the kind of service scope: a VirtualNetwork, or a standalone BridgeDomain or Router.'
+                        enum:
+                          - VirtualNetwork
+                          - BridgeDomain
+                          - Router
+                        type: string
                       scopeName:
                         description: ScopeName identifies the service scope (e.g. vnet1, vnet2).
                         type: string
@@ -154,6 +161,7 @@ schema:
                         format: int64
                         type: integer
                     required:
+                      - scopeKind
                       - scopeName
                       - tag
                     type: object

@@ -242,7 +242,10 @@ schema:
                             type: string
                           type: array
                         qosPolicy:
-                          description: List of QoS Egress policy references to use at egress.
+                          description: |-
+                            List of QoS Egress policy references to use at egress.
+                            Users are advised to configure QoS policies with only rewrite, classifier, or
+                            policer-related settings that apply to the sub-interface.
                           items:
                             type: string
                           type: array
@@ -256,7 +259,10 @@ schema:
                             type: string
                           type: array
                         qosPolicy:
-                          description: List of QoS Ingress policy references to use at ingress.
+                          description: |-
+                            List of QoS Ingress policy references to use at ingress.
+                            Users are advised to configure QoS policies with only rewrite, classifier, or
+                            policer-related settings that apply to the sub-interface.
                           items:
                             type: string
                           type: array
@@ -293,7 +299,10 @@ schema:
                                 type: string
                               type: array
                             qosPolicy:
-                              description: List of QoS Egress policy references to use at egress.
+                              description: |-
+                                List of QoS Egress policy references to use at egress.
+                                Users are advised to configure QoS policies with only rewrite, classifier, or
+                                policer-related settings that apply to the sub-interface.
                               items:
                                 type: string
                               type: array
@@ -307,7 +316,10 @@ schema:
                                 type: string
                               type: array
                             qosPolicy:
-                              description: List of QoS Ingress policy references to use at ingress.
+                              description: |-
+                                List of QoS Ingress policy references to use at ingress.
+                                Users are advised to configure QoS policies with only rewrite, classifier, or
+                                policer-related settings that apply to the sub-interface.
                               items:
                                 type: string
                               type: array
@@ -418,7 +430,10 @@ schema:
                             type: string
                           type: array
                         qosPolicy:
-                          description: List of QoS Egress policy references to use at egress.
+                          description: |-
+                            List of QoS Egress policy references to use at egress.
+                            Users are advised to configure QoS policies with only rewrite, classifier, or
+                            policer-related settings that apply to the sub-interface.
                           items:
                             type: string
                           type: array
@@ -471,7 +486,10 @@ schema:
                             type: string
                           type: array
                         qosPolicy:
-                          description: List of QoS Ingress policy references to use at ingress.
+                          description: |-
+                            List of QoS Ingress policy references to use at ingress.
+                            Users are advised to configure QoS policies with only rewrite, classifier, or
+                            policer-related settings that apply to the sub-interface.
                           items:
                             type: string
                           type: array
@@ -2154,7 +2172,10 @@ schema:
                             type: string
                           type: array
                         qosPolicy:
-                          description: List of QoS Egress policy references to use at egress.
+                          description: |-
+                            List of QoS Egress policy references to use at egress.
+                            Users are advised to configure QoS policies with only rewrite, classifier, or
+                            policer-related settings that apply to the sub-interface.
                           items:
                             type: string
                           type: array
@@ -2211,7 +2232,10 @@ schema:
                             type: string
                           type: array
                         qosPolicy:
-                          description: List of QoS Ingress policy references to use at ingress.
+                          description: |-
+                            List of QoS Ingress policy references to use at ingress.
+                            Users are advised to configure QoS policies with only rewrite, classifier, or
+                            policer-related settings that apply to the sub-interface.
                           items:
                             type: string
                           type: array
@@ -2693,7 +2717,10 @@ schema:
                             type: string
                           type: array
                         qosPolicy:
-                          description: List of QoS Egress policy references to use at egress.
+                          description: |-
+                            List of QoS Egress policy references to use at egress.
+                            Users are advised to configure QoS policies with only rewrite, classifier, or
+                            policer-related settings that apply to the sub-interface.
                           items:
                             type: string
                           type: array
@@ -2707,7 +2734,10 @@ schema:
                             type: string
                           type: array
                         qosPolicy:
-                          description: List of QoS Ingress policy references to use at ingress.
+                          description: |-
+                            List of QoS Ingress policy references to use at ingress.
+                            Users are advised to configure QoS policies with only rewrite, classifier, or
+                            policer-related settings that apply to the sub-interface.
                           items:
                             type: string
                           type: array
@@ -2746,7 +2776,10 @@ schema:
                                 type: string
                               type: array
                             qosPolicy:
-                              description: List of QoS Egress policy references to use at egress.
+                              description: |-
+                                List of QoS Egress policy references to use at egress.
+                                Users are advised to configure QoS policies with only rewrite, classifier, or
+                                policer-related settings that apply to the sub-interface.
                               items:
                                 type: string
                               type: array
@@ -2760,7 +2793,10 @@ schema:
                                 type: string
                               type: array
                             qosPolicy:
-                              description: List of QoS Ingress policy references to use at ingress.
+                              description: |-
+                                List of QoS Ingress policy references to use at ingress.
+                                Users are advised to configure QoS policies with only rewrite, classifier, or
+                                policer-related settings that apply to the sub-interface.
                               items:
                                 type: string
                               type: array

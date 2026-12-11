@@ -41,6 +41,12 @@ schema:
               AuthSecretRef is the authentication secret reference, used for authentication.
               Must be in the same namespace as the catalog.
             type: string
+          branches:
+            description: The Catalog branches to consider, if left empty the default branch will be used.
+            items:
+              type: string
+            type: array
+            x-kubernetes-list-type: set
           description:
             description: Description is an optional short description of the catalog.
             maxLength: 70
@@ -79,6 +85,9 @@ schema:
       status:
         description: CatalogStatus defines the observed state of a Catalog.
         properties:
+          effectiveURL:
+            description: EffectiveURL is the URL the catalog is fetched from, after the EngineConfig remoteUrlRewrites are applied.
+            type: string
           error:
             description: Error denotes the last error that was encountered by the controller.
             type: string

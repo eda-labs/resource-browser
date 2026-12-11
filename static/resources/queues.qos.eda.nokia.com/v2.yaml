@@ -24,7 +24,7 @@ schema:
         description: The Queue resource is used to define the properties of a queue, which can then be referenced by other resources.
         properties:
           queueID:
-            description: The ID of the queue on which to apply the properties.  This is mandatory for usage of queus on SROS and is ignored on other operating systems.
+            description: The ID of the queue on which to apply the properties.  This is mandatory for usage of queues on SROS and is ignored on other operating systems.
             format: int64
             type: integer
           queueType:

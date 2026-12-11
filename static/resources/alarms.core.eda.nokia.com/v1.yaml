@@ -88,7 +88,13 @@ schema:
           targetsAffected:
             items:
               properties:
+                kind:
+                  description: Kind of the target. Empty means TopoNode. Group and version are core.eda.nokia.com/v1
+                  type: string
                 name:
+                  type: string
+                namespace:
+                  description: Namespace of the target, defaults to the alarm namespace
                   type: string
               type: object
             type: array

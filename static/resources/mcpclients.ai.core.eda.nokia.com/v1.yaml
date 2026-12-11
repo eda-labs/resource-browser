@@ -103,7 +103,7 @@ schema:
             type: object
             x-kubernetes-validations:
               - message: exactly one of the fields in [bearer clientCredentials] must be set
-                rule: '[has(self.bearer),has(self.clientCredentials)].filter(x,x==true).size() == 1'
+                rule: (has(self.bearer)?1:0)+(has(self.clientCredentials)?1:0) == 1
           description:
             description: A brief description of the remote MCP server.
             type: string
@@ -207,7 +207,7 @@ schema:
                 type: object
                 x-kubernetes-validations:
                   - message: exactly one of the fields in [allow deny] must be set
-                    rule: '[has(self.allow),has(self.deny)].filter(x,x==true).size() == 1'
+                    rule: (has(self.allow)?1:0)+(has(self.deny)?1:0) == 1
               resources:
                 description: Resource import configuration.
                 properties:
@@ -243,7 +243,7 @@ schema:
                 type: object
                 x-kubernetes-validations:
                   - message: exactly one of the fields in [allow deny] must be set
-                    rule: '[has(self.allow),has(self.deny)].filter(x,x==true).size() == 1'
+                    rule: (has(self.allow)?1:0)+(has(self.deny)?1:0) == 1
               tools:
                 description: Tool import configuration.
                 properties:
@@ -279,7 +279,7 @@ schema:
                 type: object
                 x-kubernetes-validations:
                   - message: exactly one of the fields in [allow deny] must be set
-                    rule: '[has(self.allow),has(self.deny)].filter(x,x==true).size() == 1'
+                    rule: (has(self.allow)?1:0)+(has(self.deny)?1:0) == 1
             type: object
           title:
             description: A human friendly title for the remote MCP server.

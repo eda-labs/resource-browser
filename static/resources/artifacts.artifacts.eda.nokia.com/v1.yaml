@@ -132,7 +132,7 @@ schema:
             description: the remote URL from which to download the file to host in the artifact server
             properties:
               fileUrl:
-                description: This is the remote URL from which to download the file to store in the artifact server. Supported protocols are HTTPS and SFTP, URL format should include the protocol.
+                description: Remote URL from which the artifact server downloads the file. Supported schemes are HTTP, HTTPS, FTP, and SFTP; the URL must include the scheme. Operators may restrict schemes via the platform remote URL scheme allow list.
                 type: string
               md5Url:
                 description: This is the remote URL from which to download a text file containing the MD5 hash against which the artifact server will validate the artifact before hosting

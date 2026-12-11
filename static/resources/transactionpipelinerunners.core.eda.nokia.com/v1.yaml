@@ -33,11 +33,28 @@ schema:
       status:
         description: The observed state of the runner and the pipeline runs it started.
         properties:
+          cancelTime:
+            description: When the runner was cancelled.
+            format: date-time
+            type: string
+          cancelledBy:
+            description: The user who cancelled the runner, set when the runner is cancelled.
+            type: string
           duration:
             description: Elapsed time since the runner started, formatted as a duration string such as "2m47s".
             type: string
           error:
             description: The error message when the runner fails.
+            type: string
+          forwardOutcome:
+            description: The overall state of a transaction pipeline runner.
+            enum:
+              - WaitingToStart
+              - Running
+              - Completed
+              - Failed
+              - Cancelling
+              - Cancelled
             type: string
           lastUpdate:
             description: The last time the runner's status was updated.
@@ -86,7 +103,110 @@ schema:
               - PostCommitFailed
               - StreamError
               - WaitingToStartTimeoutExpired
+              - SetupFailed
+              - Cancelled
             type: string
+          rollbackStatus:
+            description: |-
+              RunnerRollbackStatus records runner level rollback status, it also records
+              the shared transaction revert status.
+            properties:
+              boundary:
+                description: RollbackBoundaryStatus records the shared/common commit Transaction status
+                properties:
+                  reason:
+                    type: string
+                  result:
+                    description: |-
+                      The result of a job, a step, or the virtual commit job.
+                      conclusion == outcome unless masked by allowFailure.
+                    enum:
+                      - Success
+                      - Failure
+                      - Skipped
+                      - Cancelled
+                    type: string
+                  revertTransactionID:
+                    format: int64
+                    type: integer
+                  reverted:
+                    type: boolean
+                  state:
+                    description: Action state, independent of the boundary result used by job conditions.
+                    type: string
+                  transactionID:
+                    format: int64
+                    type: integer
+                  unresolved:
+                    type: boolean
+                required:
+                  - reverted
+                type: object
+              duration:
+                description: Elapsed rollback execution time.
+                type: string
+              phase:
+                enum:
+                  - PreCommit
+                  - PostCommit
+                  - RollbackBeforeShared
+                  - RollbackShared
+                  - RollbackAfterShared
+                type: string
+              policy:
+                description: |-
+                  RollbackPolicyStatus records the rollback policy resolved to, and it's
+                  policy sources.
+                properties:
+                  preservedBy:
+                    items:
+                      description: |-
+                        RollbackPolicySource records the PipelineDefinition reference from where
+                        this policy is picked.
+                      properties:
+                        name:
+                          description: PipelineDefinition name
+                          type: string
+                        namespace:
+                          type: string
+                        setting:
+                          description: |-
+                            configured rollback setting in the PipelineDefinition, like
+                            "mode: none" or "revertCommit: false".
+                          type: string
+                      required:
+                        - name
+                        - namespace
+                        - setting
+                      type: object
+                    type: array
+                  revertCommit:
+                    type: boolean
+                required:
+                  - revertCommit
+                type: object
+              reason:
+                type: string
+              startedAt:
+                format: date-time
+                type: string
+              state:
+                description: overall rollback state
+                enum:
+                  - NotStarted
+                  - Disabled
+                  - Running
+                  - Succeeded
+                  - Failed
+                  - Incomplete
+                type: string
+              timeout:
+                description: Maximum effective rollback timeout among enabled participants.
+                type: string
+            required:
+              - policy
+              - state
+            type: object
           runnerID:
             description: The unique identifier of this runner instance.
             format: int64
@@ -98,6 +218,8 @@ schema:
               - Running
               - Completed
               - Failed
+              - Cancelling
+              - Cancelled
             type: string
           startTime:
             description: When the runner started.

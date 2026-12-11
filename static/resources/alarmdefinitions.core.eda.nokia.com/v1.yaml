@@ -1,7 +1,7 @@
 name: v1
 schema:
   openAPIV3Schema:
-    description: Alarm is the Schema for the alarms API
+    description: AlarmDefinition is the Schema for the alarmdefinitions API
     properties:
       apiVersion:
         description: |-

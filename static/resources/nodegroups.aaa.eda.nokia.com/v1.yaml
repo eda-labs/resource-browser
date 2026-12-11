@@ -53,6 +53,8 @@ schema:
                   enum:
                     - srl
                     - sros
+                    - cumulus
+                    - eos
                   type: string
               required:
                 - action

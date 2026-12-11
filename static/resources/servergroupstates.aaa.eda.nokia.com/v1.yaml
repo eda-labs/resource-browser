@@ -31,6 +31,8 @@ schema:
             items:
               type: string
             type: array
+          router:
+            type: string
           routerKind:
             type: string
           serverType:

@@ -28,6 +28,11 @@ schema:
           fields:
             description: Defines fields added by this Client Provider.
             x-kubernetes-preserve-unknown-fields: true
+          version:
+            description: |-
+              The version of the Client Provider for downstream consumers.
+              The version should conform to the version of the app owning the table.
+            type: string
         type: object
       status:
         description: ClientProviderStatus defines the status of ClientProvider

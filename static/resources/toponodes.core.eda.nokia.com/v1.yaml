@@ -112,12 +112,16 @@ schema:
                      still occurs.  If no IP address is present, we also run in emulate mode.
                   "monitor"
                      indicates that state will be collectd but config will not be pushed to a endpoint. NPP validation still occurs.
+                  "force"
+                     behaves as "normal", except that changes are accepted and committed even when the endpoint is unreachable.
+                     The change is pushed once the endpoint returns, and the transaction reports a warning rather than failing.
                 enum:
                   - normal
                   - maintenance
                   - "null"
                   - emulate
                   - monitor
+                  - force
                 type: string
             type: object
           onBoarded:
@@ -197,7 +201,7 @@ schema:
                   description: ConfigMap containing a license for this satellite node.
                   type: string
                 macAddress:
-                  description: ' MAC Address of the satellite node.'
+                  description: MAC Address of the satellite node.
                   type: string
                 operatingSystem:
                   description: Operating system for this satellite node.
@@ -340,6 +344,9 @@ schema:
               "NoIpAddress"
                  NPP is running but there is no IP address for node. This only happens in sim setups when
                  CX has not created the simulated node, or the simulated pod failed to launch due to image error.
+              "NoCommitProvider"
+                 This node is reached through a provider pod and that pod has not come up, so NPP has
+                 nothing to dial. Only set for nodes whose operating system NPP cannot drive directly.
             type: string
           nodeStateLastChange:
             description: Indicates when this node last changed state.
@@ -368,9 +375,33 @@ schema:
           platform:
             description: Operational platform type of this TopoNode, e.g. 7220 IXR-D3L.
             type: string
+          provider-details:
+            description: Address and port of the provider pod NPP reaches this node through.
+            type: string
+          provider-pod:
+            description: |-
+              Name of the provider pod NPP reaches this node through. Only set for
+              nodes whose operating system cannot be driven directly, and shared with
+              every other TopoNode managing the same node.
+            type: string
           simulate:
             description: Simulate using CX - if true CX is reponsible for generating the TargetNode resource.
             type: boolean
+          syncedTransaction:
+            description: Last transaction whose config actually reached the node.
+            type: string
+          syncedTransactionTime:
+            description: Indicates when this node last received a new transaction.
+            type: string
+          transaction:
+            description: |-
+              Last transaction NPP has accepted for this node. When this is ahead of
+              syncedTransaction the node is still running older config, either because a commit
+              is in flight or because the node is unreachable and the change is waiting on a resync.
+            type: string
+          transactionTime:
+            description: Indicates when NPP last accepted a new transaction for this node.
+            type: string
           version:
             description: Operational software version of this TopoNode, e.g. 24.7.1 (for srl), or 24.7.r1 (for sros).
             type: string

@@ -33,6 +33,19 @@ schema:
       spec:
         description: SharedIpServiceSpec defines the desired state of SharedIpService
         properties:
+          allocateNodePorts:
+            description: |-
+              AllocateNodePorts requests NodePorts on a LoadBalancer shared service,
+              for load balancers that need them. It is ignored for other service types.
+              NodePorts are allocated for all ports of the shared service if any
+              SharedIpService merged into it requests them.
+            type: boolean
+          loadBalancerClass:
+            description: |-
+              LoadBalancerClass is the load balancer implementation that handles a LoadBalancer
+              shared service. It is ignored for other service types. If SharedIpServices merged
+              into one service disagree, the oldest one that sets a class wins.
+            type: string
           podLabel:
             additionalProperties:
               type: string
@@ -81,6 +94,28 @@ schema:
           serviceNamespace:
             description: ServiceNamespace is namespace for shared service
             type: string
+          serviceType:
+            description: |-
+              ServiceType is the type this SharedIpService needs the shared service to be.
+              If unset it has no preference. If SharedIpServices merged into one service
+              disagree, the most exposed type wins (LoadBalancer over NodePort over
+              ClusterIP), and the service is a LoadBalancer if none of them set one.
+            enum:
+              - ClusterIP
+              - NodePort
+              - LoadBalancer
+            type: string
+          singleStack:
+            description: |-
+              SingleStack makes the shared service single stack rather than prefer dual stack.
+              The service is single stack if any SharedIpService merged into it requests it.
+            type: boolean
+          standalone:
+            description: |-
+              Standalone gives this SharedIpService the shared service to itself, which selects its
+              pods by PodLabel so Kubernetes manages its endpoints. Other SharedIpServices for the
+              same service are ignored, and if more than one is standalone the oldest has it.
+            type: boolean
         required:
           - podLabel
           - ports
@@ -116,6 +151,14 @@ schema:
           assignedIP:
             description: AssignedIP is the IP address that has been assigned to this shared service
             type: string
+          assignedIPs:
+            description: |-
+              AssignedIPs is every IP address that has been assigned to this shared service, one per
+              IP family on a dual stack service, primary first. AssignedIP is the first of them.
+            items:
+              type: string
+            maxItems: 2
+            type: array
           observedGeneration:
             description: ObservedGeneration is the generation observed by the controller
             format: int64
